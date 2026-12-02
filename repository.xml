@@ -4,6 +4,19 @@
     </metadata>
 <!-- new collections should be added with new syntax using the uppercase "C" in tag name and an indication of minimal Pencil version required -->
     <Collection required-version="4.0.0">
+        <id>evolus.pencil.diagram2026</id>
+        <displayName>Diagram Kit</displayName>
+        <description>Flat diagram stencils: a node with 12 forms, a container and a routed connector, with 55 named styles for flowcharts, C4, ERD and UML relations, swimlanes and state machines, and embedded Inter. Mono or pastel colours are chosen in the collection settings. Requires Pencil 4.0.0.</description>
+        <author>Evolus Pencil Team</author>
+        <website>https://pencil.evolus.vn/</website>
+        <version>1.0.0</version>
+        <updated>2026-12-02T00:00:00.000Z</updated>
+        <license>MIT</license>
+        <url>https://raw.githubusercontent.com/evolus/stencils-repository/master/evolus.pencil.diagram2026/evolus.pencil.diagram2026-1.0.0.zip</url>
+        <thumbnail>https://raw.githubusercontent.com/evolus/stencils-repository/master/evolus.pencil.diagram2026/preview.png</thumbnail>
+        <icon></icon>
+    </Collection>
+    <Collection required-version="4.0.0">
         <id>evolus.pencil.shadcn2026</id>
         <displayName>shadcn/ui Design</displayName>
         <description>Stencils that follow shadcn/ui (Radix base, style nova): 35 shapes and 173 named styles for sidebars, forms, tables, cards, menus, dialogs, toasts and chat, with Lucide icons and embedded Inter. Style and theme are chosen in the collection settings. Requires Pencil 4.0.0.</description>

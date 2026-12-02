@@ -1,0 +1,2463 @@
+<Shapes xmlns="http://www.evolus.vn/Namespace/Pencil"
+        xmlns:p="http://www.evolus.vn/Namespace/Pencil"
+        xmlns:svg="http://www.w3.org/2000/svg"
+        xmlns:xlink="http://www.w3.org/1999/xlink"
+        xmlns:dc="http://purl.org/dc/elements/1.1/"
+        id="evolus.pencil.diagram2026"
+        displayName="Diagram Kit"
+        author="Evolus Pencil Team"
+        url="https://pencil.evolus.vn"
+        version="1.0.0"
+        description="A generic diagram kit in the modern flat style: nodes, containers and routed connectors for flowcharts, block and architecture diagrams, ERD and UML relations"
+        instructions="Diagram Kit: three shapes (node, container, connector) and 55 named styles for flowcharts, swimlanes, block and architecture diagrams (C4 included), ERD relations, UML relationship lines, state machines, deployment diagrams, org charts and mind maps. SETTINGS. The look in force comes from the collection settings: colorMode (mono: nodes with a surface fill and an ink outline, the accent used on purpose; pastel: nodes tinted with the accent), inkColor, surfaceColor, accentColor, strokeWidth, radius and defaultFont. Every default and every named style is evaluated against them when a shape is placed, and placed shapes never restyle afterwards. All sizes here are for the default 14 px font. STYLES. Every look is a named style, written in the style field of an element as @evolus.pencil.diagram2026/&lt;id&gt; and listed in the usage guidelines of its shape. A style array is applied left to right and later styles win where they overlap: combine a form style and a colour style, form first, as in [@evolus.pencil.diagram2026/diamond, @evolus.pencil.diagram2026/blue]. Write properties directly for content (label, tag, description, title), for the box and for the geometry of a connector; a property written on an element wins over its styles. Write colours directly only where these instructions say so or for a deliberate off-palette look. NODE. One shape with a text block and 12 forms. The text block has three plain-text parts, stacked and aligned as one block by textAlign (written h,v with 0, 1 or 2 for start, middle and end; the default is 1,1): label (the name), tag (a smaller line under the label, or over it with tagPosition above; an element type such as [Container: Java], a stereotype or a role) and description (smaller wrapping text at the end). An empty part takes no space. Write plain strings, no markup. form selects the outline: rectangle (the default), ellipse, diamond, parallelogram, hexagon, cylinder, document, note, cloud, person, package, box3d. formSize is the one parameter of a form (skew of the parallelogram, inset of the hexagon, cap height of the cylinder, wave of the document, fold of the note, head diameter of the person, tab height of the package, depth of the box3d) and radius applies to the rectangle only. Prefer the form styles, which set form, box and formSize together: pill, ellipse, parallelogram and hexagon (160 x 60), circle (80 x 80), diamond, package and box3d (160 x 100), cylinder (120 x 100), document and note (160 x 80), cloud (180 x 120), person (160 x 140). The base node is the 160 x 60 rectangle. Colour styles of node. Roles: neutral (surface fill, ink outline), accent (accent tint, accent outline), accent_solid (filled with the accent colour), placeholder (no fill, dashed; planned or optional). Hues: gray, blue, teal, green, yellow, orange, red, pink (a tint fill, a strong outline, ink text). Text styles, a node without fill and outline: title (the diagram title: 20 px, weight 600, left aligned, 400 x 40, about 36 characters), caption (12 px, muted, left aligned, 160 x 20, about 24 characters) and text (centred, 160 x 20, about 20 characters); they do not grow, so widen the box for a longer line. C4 styles: c4_person (240 x 160), c4_system, c4_container, c4_component and c4_external (240 x 120); replace their sample label, tag and description and keep the element type in the tag, as in [Container: Spring Boot]. state_start is the filled 20 x 20 dot that starts a state diagram. The cap of a cylinder and the fold of a note are left unfilled on purpose, so they show paler than a filled body. SIZING. A node does not grow with its text, and text that does not fit runs over the outline. The text block lies in the text area of the form, which is smaller than the box: the whole box for rectangle and note, 70% of the width and height for ellipse and cloud, 50% for diamond, the width minus twice formSize for parallelogram and hexagon, below the cap for cylinder, above the wave for document, below the head for person, below the tab for package, the front face for box3d. Estimate a line as characters x 0.55 x font size wide and 1.2 x font size high (label 14 px, tag and description 12 px), add a gap of 4 between parts and paddingX 12 and paddingY 8 on each side, make the text area hold it and round the box up to a multiple of 20. Text wraps at spaces, so prefer two lines to a box wider than 240. At the default sizes one line holds about 17 characters in a rectangle or pill, 12 in a parallelogram or hexagon, 11 in an ellipse, 7 in a diamond and 3 in a circle; a C4 box holds a label of 24 characters, a tag of 32 and four description lines of 32. Check every diamond: In stock? needs box 200,100. NOTATION. Flowchart: a step is the base node, a decision is diamond, start and end are pill, input and output parallelogram, a database cylinder, preparation hexagon, a document document, an off-page reference circle and a comment note; flow lines are the base connector, with the answers of a decision as labels. State diagram: states are pill nodes, the start is state_start, the end state is a circle with neutral and box 40,40 with a state_start placed 10 px inside it, and a composite state is a container. C4: the c4 node styles, a boundary container around the elements of the system in scope and c4_relationship lines; a database or queue is the array [c4_container, cylinder] with box 240,120 (this order, because a C4 style writes form). ERD: an entity is a base node with the entity name; relations are the erd lines, with role names in startLabel and endLabel. UML relationships: the uml lines between nodes; frame is a fragment such as loop or alt. Deployment: box3d nodes, with zone or base containers for tiers. Mind map: a pill or ellipse topic and branch lines. Org chart: nodes with the name in label and the role in tag, joined by line connectors from bottom to top. Swimlane: lane containers inside a pool. COLOUR MEANING. Success is green, warning yellow, danger red, information blue, inactive or external gray; accent marks the main path or the element in scope. In the pastel mode the default node already has the accent tint, which looks like blue and accent: give ordinary nodes the neutral style there when blue or accent must stand out. Colour never carries a meaning alone: add a tag, a label or a legend row. CONTAINER. A frame with a single-line title, drawn behind the nodes it surrounds; it does not hold, move or resize them. header selects the kind: label (the default: the title in the top left corner, no band), top (a band on top), left (a band on the left with the title turned to read upwards), tab (a tab on the top left corner that is as wide as its title). headerSize (40) is the depth of the band and of the title row; keep nodes out of it, and at headerSize 0 the title is hidden. The edge is 1 px, drawn inside the box. The title does not wrap: allow about 8.5 px per character and widen the box for a longer one. Named styles of container: boundary (dashed, no fill; a C4 system boundary or a trust zone), zone (a filled area without an edge), lane_horizontal (600 x 160, band on the left), lane_vertical (240 x 600, band on top), pool (640 x 480, band on the left, holds lanes), frame (a UML fragment such as loop, alt or opt; a tab and no fill) and legend (240 x 160, surface fill, title Legend); the base container is a filled 400 x 300 group. Replace the sample title. A container has no colour styles. To colour one, write strokeColor with the strong colour of a hue, headerFillColor with its tint and fillColor with its pale colour, and leave the fill of a boundary or a frame transparent. Strong, tint and pale per hue: gray #4B5563 #F3F4F6 #F9FAFB, blue #2563EB #DBEAFE #EDF5FF, teal #0F766E #CCFBF1 #E6FDF8, green #15803D #DCFCE7 #EEFEF3, yellow #A16207 #FEF9C3 #FFFCE1, orange #C2410C #FFEDD5 #FFF6EA, red #DC2626 #FEE2E2 #FFF1F1, pink #DB2777 #FCE7F3 #FEF3F9. The pale colour is the tint at half strength on a white surface; on another surfaceColor write the tint at half opacity instead, such as #DBEAFE80. A node in a hue style stays visible on the pale fill of the same hue. CONNECTOR. A routed line. A line drawn through Pencil MCP is not attached: it is placed by coordinates and does not follow a node. Place it with x,y at its start point, keep startPin at 0,0 and write endPin as dx,dy, the offset from the start point to the end point. Both points are outlets on the outline of a node or container at x,y with size w x h: top x + w/2, y; right x + w, y + h/2; bottom x + w/2, y + h; left x, y + h/2. Three forms differ: parallelogram left x + formSize/2 and right x + w - formSize/2 (formSize 20); document bottom y + h - formSize (10); package top y + formSize (20). Example, from the right of A to the left of B: x = A.x + A.w, y = A.y + A.h/2, endPin (B.x - x),(B.y + B.h/2 - y). Rectangle, note, package, box3d and the containers also have outlets at one quarter and three quarters of each side. Lines that end at the same point overlap along their last segment, which reads as a join; use the quarter outlets when they must stay apart. routing is orthogonal (the default, with elbows rounded by elbowRadius), straight or curved. startSide and endSide (auto, top, right, bottom, left) name the side of the node on which that end lies. auto is right only for a plain step between facing sides: it takes right and left (or left and right) when the offset is wider than tall, and bottom and top (or top and bottom) otherwise. State both sides in every other case, for example right and top for a line that turns one corner. An orthogonal route between facing sides has a free middle segment at bendAt percent of the way (default 50): move it to steer the line around a node or to line up the bends of several lines. A backward link uses the same side at both ends: top and top or bottom and bottom in a horizontal flow, left and left or right and right in a vertical one. It runs 20 px outside the farther of its two points and bendAt does not move it, so choose the side on which no taller node lies between them. Its end segments are only 20 px long: do not put the long ERD markers (zero_or_many, one_or_many, zero_or_one) on a same-side route, turn one corner instead. A curved line needs sides that face the other end, or the curve crosses its own node. There is no obstacle avoidance: check that no line crosses a node, and change the sides, bendAt or the outlets when one does. startMarker and endMarker take none, arrow, open, triangle, diamond, diamond_open, dot, circle, bar, only_one, many, one_or_many, zero_or_many, zero_or_one or cross; hollow markers are filled with markerFillColor. A line with ERD markers at both ends must be 60 px or longer. label is drawn on the line at labelAt percent of the route (default 50) on a background of labelFillColor, the surface colour; keep it to one to three words. Move it with labelAt when it covers a corner, a marker, a node or the edge of a container. A label that lies on a filled container shows as a patch: write labelFillColor with the fill of that container (the fillColor default of container in get_shape_definition, or the pale colour you wrote). A labelled line needs room: 80 px between the nodes of a horizontal line, 60 px for a one-word label on a vertical one. startLabel and endLabel sit beside their ends without a background, above a horizontal end and to the right of a vertical one, and carry a multiplicity or a role name (both together as one string, such as 0..* items). They run along the line from their end, so the two of one horizontal line need a gap as wide as both texts plus 30. Named styles of connector: line (no markers), arrow_open, arrow_both, arrow_dashed, branch (curved, no markers, for mind maps: state the sides that face the other end, right and left for a topic to the right, left and right for one to the left, bottom and top for one below), uml_generalization, uml_realization, uml_dependency, uml_aggregation and uml_composition (the diamond is at the start, on the whole), erd_one_to_one, erd_one_to_many, erd_many_to_many (write other cardinalities on startMarker and endMarker), c4_relationship (dashed and muted; replace its sample label). The base connector is the solid arrow. A dashed line is strokeStyle w|5,5 and a dotted one w|1,3, with w the width. In an org chart the lines from one parent share their first segment: write elbowRadius 0 on them so they meet in a clean T. LAYOUT. Boxes are multiples of 20. Put the diagram title at 40,30 and place node centres on a grid with a column pitch of 240 and a row pitch of 140: centre x = 120 + 240 x column, centre y = 170 + 140 x row, shape x = centre x - w/2 and y = centre y - h/2. Nodes of different sizes then line up, lines run straight, and the 80 px between default nodes (60 px above and below a diamond) holds a short labelled line. A label is about 6.6 px per character plus 8 wide: where a line carries a longer label, or a node is wider than 160, raise the pitch so that the gap is the label width plus 40. For C4 elements use a column pitch of 400 and a row pitch of 240, with centre x = 180 + 400 x column and centre y = 180 + 240 x row, which leaves room for a boundary. A flow of more than five steps wraps to a second row or runs from top to bottom. Keep 40 px between the content and the page edge and size the page to the content. Insert on the active page (create_page makes its new page active): the text of a shape inserted on a page that is not shown is misplaced until one of its text properties is written again. Insert containers first, then nodes, then connectors, so lines are on top. Then look at the preview and fix text that leaves its outline, lines that cross a node and labels that sit on a corner or an edge. RECIPES. Swimlane: insert a pool, then the lanes over it so that shared edges overlap by the 1 px edge: lane x = pool x + headerSize - 1, lane width = pool width - headerSize + 1, lane y = pool y + i x (lane height - 1), pool height = n x lane height - (n - 1). Three lanes of 160: pool 640 x 478 and lanes 601 x 160 at pool y + 0, 159 and 318. With lanes of different heights each lane starts 1 px above the end of the one before and the pool height is the sum of the lane heights - (n - 1). To colour a lane in a pool write only its fillColor and headerFillColor and keep its strokeColor, so the shared edges stay one colour. Without a pool stack lane_horizontal the same way, or put lane_vertical side by side with x steps of width - 1. Centre each node in its lane, y = lane y + (lane height - node height) / 2, start the first node 20 px after the lane band, keep a column pitch of 240 and end the lane 20 px after the last node. Give a lane that holds a diamond a height of 200, so the answers that leave it upwards or downwards have room for their labels, and move such a label off the lane edge with labelAt. Lanes are filled, so a label inside one needs labelFillColor with the lane fill (#F6F6F7FF at the default settings). Legend: a legend container of 240 x (60 + 30 x rows, rounded up to a multiple of 20), placed beside or below the diagram. Row i, counted from 0, has a swatch at x + 20, y + 50 + 30 i: a node with box 40,20 and an empty label in the same named style as the nodes it explains, or a connector placed at x + 20, y + 60 + 30 i with endPin 40,0 (60,0 for a line with ERD markers at both ends) in the same line style. A swatch is a colour chip: on a node swatch also write form rectangle and an empty tag and description, and on a line swatch an empty label. A boundary or a lane needs no row. Its text is a caption node at x + 70 (x + 90 after a 60 px line), y + 50 + 30 i, with box 150,20 and textAlign 0,1. C4 boundary: a boundary that is 20 px larger than its elements on the left, right and bottom and 60 px on top, titled with the system name and type, such as Web Shop [Software System]. Its title lies in the top left corner: keep lines that enter from above clear of it, or move it to the right with textAlign 2,1. A line from outside crosses the boundary edge, 60 px before an element at the top and 20 px before one at the other sides: put its label wholly on one side of the edge with labelAt. C4 checklist: a diagram title, a legend, an element type in every tag, and every line one-way with a label that says what it does. MOVING AND ATTACHED LINES. After moving or resizing a node, or changing its form or formSize, re-write the position and endPin of every connector that ends on it. A designer can attach a pin to an outlet by dragging it, and the line then follows the node. On a diagram with attached lines do not write startPin or endPin, because the write detaches that pin; move the nodes instead."
+        system="false">
+
+  <!--
+    Collection settings (spec section 3.1). The Enum list is a literal because the settings dialog
+    evaluates p:enumValues without `collection` in scope.
+  -->
+  <Properties>
+    <PropertyGroup name="Collection Properties">
+      <Property name="colorMode" displayName="Color Mode" type="Enum"
+                p:enumValues="['mono|Monochrome', 'pastel|Pastel']">mono</Property>
+      <Property name="inkColor" displayName="Ink Color" type="Color">#1F2937FF</Property>
+      <Property name="surfaceColor" displayName="Surface Color" type="Color">#FFFFFFFF</Property>
+      <Property name="accentColor" displayName="Accent Color" type="Color">#2563EBFF</Property>
+      <Property name="strokeWidth" displayName="Stroke Width (px)" type="Num" p:min="1" p:max="4" p:step="1">2</Property>
+      <Property name="radius" displayName="Radius (px)" type="Num" p:min="0">8</Property>
+      <Property name="defaultFont" displayName="Default Font" type="Font">Inter|normal|normal|14px</Property>
+    </PropertyGroup>
+  </Properties>
+
+  <Script>
+    <![CDATA[
+    /*
+     * Settings and tokens (spec sections 3 and 8). These helpers run only when values are written
+     * into a shape: <E> defaults on placement, shortcut values and actions. Behaviours never call
+     * them, so a placed shape does not follow a later settings change (ADR 0005 section 5).
+     * A failing <E> expression becomes null and then breaks shape insertion in
+     * Shape.storePropertyToNode, so every helper falls back to DEFAULTS and returns a typed object.
+     */
+    collection.DEFAULTS = {
+        colorMode: "mono",
+        inkColor: "#1F2937FF",
+        surfaceColor: "#FFFFFFFF",
+        accentColor: "#2563EBFF",
+        strokeWidth: 2,
+        radius: 8,
+        defaultFont: "Inter|normal|normal|14px"
+    };
+
+    /* Hue pairs [tint, strong] (spec section 3.3). They are the same in both colour modes. */
+    collection.HUES = {
+        gray: ["#F3F4F6", "#4B5563"],
+        blue: ["#DBEAFE", "#2563EB"],
+        teal: ["#CCFBF1", "#0F766E"],
+        green: ["#DCFCE7", "#15803D"],
+        yellow: ["#FEF9C3", "#A16207"],
+        orange: ["#FFEDD5", "#C2410C"],
+        red: ["#FEE2E2", "#DC2626"],
+        pink: ["#FCE7F3", "#DB2777"]
+    };
+
+    collection.setting = function (name) {
+        try {
+            var property = collection.properties ? collection.properties[name] : null;
+            var value = property ? property.value : null;
+            return (value === null || typeof value === "undefined") ? null : value;
+        } catch (e) {
+            return null;
+        }
+    };
+
+    collection.isColor = function (c) {
+        return !!c && typeof c.r === "number" && typeof c.g === "number" && typeof c.b === "number"
+            && !isNaN(c.r) && !isNaN(c.g) && !isNaN(c.b);
+    };
+
+    collection.hex2 = function (n) {
+        var v = Math.max(0, Math.min(255, Math.round(n)));
+        return (v < 16 ? "0" : "") + v.toString(16).toUpperCase();
+    };
+
+    collection.opaque = function (r, g, b) {
+        return Color.fromString("#" + collection.hex2(r) + collection.hex2(g) + collection.hex2(b) + "FF");
+    };
+
+    collection.colorSetting = function (name) {
+        var c = collection.setting(name);
+        if (collection.isColor(c)) return Color.fromString(c.toString());
+        return Color.fromString(collection.DEFAULTS[name] || collection.DEFAULTS.inkColor);
+    };
+
+    collection.numSetting = function (name, min, max) {
+        var v = collection.setting(name);
+        var n = v && typeof v.value === "number" ? v.value : NaN;
+        if (isNaN(n)) n = collection.DEFAULTS[name];
+        return Math.max(min, Math.min(max, n));
+    };
+
+    collection.colorMode = function () {
+        var v = collection.setting("colorMode");
+        return v && v.value === "pastel" ? "pastel" : "mono";
+    };
+
+    /* `a` at opacity `t` over `b`, as an opaque colour (spec section 3.2). */
+    collection.mix = function (a, b, t) {
+        var k = Math.max(0, Math.min(1, typeof t === "number" && !isNaN(t) ? t : 0));
+        if (!collection.isColor(a)) a = Color.fromString(collection.DEFAULTS.inkColor);
+        if (!collection.isColor(b)) b = Color.fromString(collection.DEFAULTS.surfaceColor);
+        return collection.opaque(a.r * k + b.r * (1 - k), a.g * k + b.g * (1 - k), a.b * k + b.b * (1 - k));
+    };
+
+    /* WCAG 2 relative luminance and contrast ratio. Alpha is ignored: every token is opaque. */
+    collection.luminance = function (c) {
+        function channel(v) {
+            var s = v / 255;
+            return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+        }
+        if (!collection.isColor(c)) return 0;
+        return 0.2126 * channel(c.r) + 0.7152 * channel(c.g) + 0.0722 * channel(c.b);
+    };
+
+    collection.contrast = function (a, b) {
+        var la = collection.luminance(a);
+        var lb = collection.luminance(b);
+        return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+    };
+
+    /* Text colour on a filled background: surface when it reaches 4.5:1 there, otherwise ink. */
+    collection.onColor = function (background) {
+        var surface = collection.colorSetting("surfaceColor");
+        return collection.contrast(surface, background) >= 4.5 ? surface : collection.colorSetting("inkColor");
+    };
+
+    /*
+     * Token lookup (spec sections 3.2 and 3.5). nodeFill and nodeStroke are the only tokens that
+     * depend on colorMode. An unknown name gives ink.
+     */
+    collection.token = function (name) {
+        var ink = collection.colorSetting("inkColor");
+        var surface = collection.colorSetting("surfaceColor");
+        var accent = collection.colorSetting("accentColor");
+        var pastel = collection.colorMode() === "pastel";
+        switch (name) {
+            case "surface": return surface;
+            case "accent": return accent;
+            case "muted": return collection.mix(ink, surface, 0.78);
+            case "wash": return collection.mix(ink, surface, 0.04);
+            case "band": return collection.mix(ink, surface, 0.08);
+            case "accentTint": return collection.mix(accent, surface, 0.14);
+            case "onAccent": return collection.onColor(accent);
+            case "nodeFill": return pastel ? collection.mix(accent, surface, 0.14) : surface;
+            case "nodeStroke": return pastel ? accent : ink;
+            default: return ink;
+        }
+    };
+
+    /* part is "tint" or "strong" (the default). An unknown hue gives gray. */
+    collection.hue = function (name, part) {
+        var pair = collection.HUES[name] || collection.HUES.gray;
+        return Color.fromString(pair[part === "tint" ? 0 : 1] + "FF");
+    };
+
+    collection.fontSize = function () {
+        var font = collection.setting("defaultFont");
+        var size = font && font.size ? parseInt(font.size, 10) : NaN;
+        return isNaN(size) || size <= 0 ? 14 : size;
+    };
+
+    /*
+     * Default boxes are multiples of 20 at the 14 px default font. At another font size the number
+     * is scaled and rounded to the 10 px grid (spec section 5).
+     */
+    collection.gridPx = function (n) {
+        var v = typeof n === "number" && !isNaN(n) ? n : 0;
+        return Math.max(10, Math.round(v * collection.fontSize() / 14 / 10) * 10);
+    };
+
+    /*
+     * Font of a text role in the family and style of the defaultFont setting (spec section 4).
+     * Font.fromString accepts only a whole px size, so sizes are integers.
+     */
+    collection.FONT_ROLES = { text: 0, tag: -2, description: -2, connector: -2, caption: -2, title: 6 };
+
+    collection.font = function (role, weight) {
+        var base = collection.setting("defaultFont");
+        var family = (base && base.family) || "Inter";
+        var style = (base && base.style) || "normal";
+        var baseWeight = (base && base.weight) || "normal";
+        var delta = collection.FONT_ROLES[role] || 0;
+        var size = Math.max(8, collection.fontSize() + delta);
+        return Font.fromString([family, weight ? String(weight) : baseWeight, style, size + "px"].join("|"));
+    };
+
+    /* Without arguments: the strokeWidth setting, solid. Widths are whole px, at least 1. */
+    collection.strokeOf = function (width, dash) {
+        var w = typeof width === "number" && !isNaN(width) ? width : collection.numSetting("strokeWidth", 1, 4);
+        return new StrokeStyle(Math.max(1, Math.round(w)), dash || "");
+    };
+
+    /* Without an argument: the radius setting. A radius Handle lies on the top edge (x only). */
+    collection.radiusHandle = function (px) {
+        var r = typeof px === "number" && !isNaN(px) ? px : collection.numSetting("radius", 0, 1000);
+        return new Handle(Math.max(0, Math.round(r)), 0);
+    };
+
+    /* 6 + 2 x stroke width (spec section 6.3). */
+    collection.markerSizeDefault = function () {
+        return 6 + 2 * collection.numSetting("strokeWidth", 1, 4);
+    };
+
+    /*
+     * Pure geometry from here on. Behaviours call these functions with the shape's own
+     * properties only; none of them reads the settings or the hue table.
+     */
+    collection.num = function (v, fallback) {
+        return typeof v === "number" && isFinite(v) ? v : fallback;
+    };
+
+    collection.fmt = function (v) {
+        return String(Math.round(v * 100) / 100);
+    };
+
+    collection.roundedRectPath = function (x, y, w, h, r) {
+        var f = collection.fmt;
+        w = Math.max(0, w);
+        h = Math.max(0, h);
+        r = Math.max(0, Math.min(r, w / 2, h / 2));
+        if (r < 0.01) return "M " + f(x) + " " + f(y) + " H " + f(x + w) + " V " + f(y + h) + " H " + f(x) + " Z";
+        var arc = " A " + f(r) + " " + f(r) + " 0 0 1 ";
+        return "M " + f(x + r) + " " + f(y)
+            + " H " + f(x + w - r) + arc + f(x + w) + " " + f(y + r)
+            + " V " + f(y + h - r) + arc + f(x + w - r) + " " + f(y + h)
+            + " H " + f(x + r) + arc + f(x) + " " + f(y + h - r)
+            + " V " + f(y + r) + arc + f(x + r) + " " + f(y) + " Z";
+    };
+
+    /*
+     * Node forms (spec sections 5 and 7.6, implementation rule 10.4). Each form is described once,
+     * by collection.formGeometry, which returns its outline, its text area and its outlets, so the
+     * three cannot drift apart. nodePath, textArea and nodeOutletSpecs are views of that result.
+     *
+     * The stroke is drawn inside the box. Polygon forms are stroked on the nominal outline moved
+     * inward by half the stroke width (mitred joins), and curved forms are computed in the box
+     * shrunk by half the stroke width, so the outer edge of the stroke passes through the outlets
+     * and a connector pin placed on an outlet touches the outline exactly.
+     *
+     * formSize is the one parameter of a form (skew, inset, cap, wave, fold, head, tab, depth).
+     * FORM_LIMITS clamps it against the box so no outline turns inside out.
+     */
+    collection.FORMS = ["rectangle", "ellipse", "diamond", "parallelogram", "hexagon", "cylinder", "document", "note", "cloud", "person", "package", "box3d"];
+
+    collection.FORM_LIMITS = {
+        parallelogram: function (w, h) { return w / 2; },
+        hexagon: function (w, h) { return w / 2; },
+        cylinder: function (w, h) { return h / 2; },
+        document: function (w, h) { return h / 4; },
+        note: function (w, h) { return Math.min(w, h) / 2; },
+        person: function (w, h) { return Math.min(w, h) / 2; },
+        package: function (w, h) { return h / 2; },
+        box3d: function (w, h) { return Math.min(w, h) / 2; }
+    };
+
+    /* The share of the top side that the tab of a package covers, from the left. */
+    collection.PACKAGE_TAB = 0.4;
+
+    /*
+     * The cloud outline in a unit box, as 12 cubic segments from the valley left of the top lobe,
+     * clockwise. Each side has a lobe whose peak is the side midpoint with a tangent along the
+     * side, so the outline touches the box exactly at the four midpoint outlets.
+     */
+    collection.CLOUD = {
+        start: [0.30, 0.13],
+        curves: [
+            [0.30, 0.04, 0.40, 0, 0.50, 0], [0.60, 0, 0.70, 0.04, 0.70, 0.13],
+            [0.80, 0.03, 0.97, 0.20, 0.87, 0.30],
+            [0.96, 0.30, 1, 0.40, 1, 0.50], [1, 0.60, 0.96, 0.70, 0.87, 0.70],
+            [0.97, 0.80, 0.80, 0.97, 0.70, 0.87],
+            [0.70, 0.96, 0.60, 1, 0.50, 1], [0.40, 1, 0.30, 0.96, 0.30, 0.87],
+            [0.20, 0.97, 0.03, 0.80, 0.13, 0.70],
+            [0.04, 0.70, 0, 0.60, 0, 0.50], [0, 0.40, 0.04, 0.30, 0.13, 0.30],
+            [0.03, 0.20, 0.20, 0.03, 0.30, 0.13]
+        ]
+    };
+
+    collection.formName = function (form) {
+        return collection.FORMS.indexOf(form) >= 0 ? form : "rectangle";
+    };
+
+    collection.formParam = function (form, w, h, formSize) {
+        var limit = collection.FORM_LIMITS[collection.formName(form)];
+        if (!limit) return 0;
+        return Math.max(0, Math.min(collection.num(formSize, 0), limit(Math.max(0, w), Math.max(0, h))));
+    };
+
+    collection.samePoint = function (a, b) {
+        return Math.abs(a.x - b.x) < 0.005 && Math.abs(a.y - b.y) < 0.005;
+    };
+
+    /* Repeated points are left out: a zero-length segment has no direction for its joins. */
+    collection.polyPath = function (points, closed) {
+        var f = collection.fmt;
+        var kept = points.filter(function (p, i) { return i === 0 || !collection.samePoint(p, points[i - 1]); });
+        if (closed && kept.length > 1 && collection.samePoint(kept[0], kept[kept.length - 1])) kept.pop();
+        return kept.map(function (p, i) { return (i ? "L " : "M ") + f(p.x) + " " + f(p.y); }).join(" ") + (closed ? " Z" : "");
+    };
+
+    /*
+     * insetPolygon for an outline whose corners can fall together, which happens when formSize is
+     * 0 or at its limit. The result has one point per input point, so a form can still name its
+     * corners by index.
+     */
+    collection.insetOutline = function (points, distance) {
+        var kept = [], index = [];
+        points.forEach(function (p) {
+            if (!kept.length || !collection.samePoint(kept[kept.length - 1], p)) kept.push(p);
+            index.push(kept.length - 1);
+        });
+        if (kept.length > 1 && collection.samePoint(kept[0], kept[kept.length - 1])) {
+            kept.pop();
+            index = index.map(function (i) { return i === kept.length ? 0 : i; });
+        }
+        var moved = kept.length >= 3 ? collection.insetPolygon(kept, distance) : kept;
+        return index.map(function (i) { return moved[i]; });
+    };
+
+    collection.formGeometry = function (form, w, h, radius, formSize, strokeWidth) {
+        form = collection.formName(form);
+        w = Math.max(0, collection.num(w, 0));
+        h = Math.max(0, collection.num(h, 0));
+        var f = collection.fmt;
+        var inset = Math.max(0, Math.min(collection.num(strokeWidth, 0) / 2, w / 2, h / 2));
+        var p = collection.formParam(form, w, h, formSize);
+        var x0 = inset, y0 = inset, x1 = w - inset, y1 = h - inset, cx = w / 2, cy = h / 2;
+        var P = function (x, y) { return { x: x, y: y }; };
+        var poly = function (points) { return collection.insetOutline(points, inset); };
+        var path, q;
+        var area = { x: 0, y: 0, w: w, h: h };
+        var mid = { top: P(cx, 0), right: P(w, cy), bottom: P(cx, h), left: P(0, cy) };
+        var quarters = null;
+
+        if (form === "ellipse") {
+            var arc = " A " + f(cx - inset) + " " + f(cy - inset) + " 0 0 1 ";
+            path = "M " + f(x0) + " " + f(cy) + arc + f(x1) + " " + f(cy) + arc + f(x0) + " " + f(cy) + " Z";
+            area = { x: 0.15 * w, y: 0.15 * h, w: 0.7 * w, h: 0.7 * h };
+        } else if (form === "diamond") {
+            path = collection.polyPath(poly([P(cx, 0), P(w, cy), P(cx, h), P(0, cy)]), true);
+            area = { x: 0.25 * w, y: 0.25 * h, w: 0.5 * w, h: 0.5 * h };
+        } else if (form === "parallelogram") {
+            path = collection.polyPath(poly([P(p, 0), P(w, 0), P(w - p, h), P(0, h)]), true);
+            area = { x: p, y: 0, w: w - 2 * p, h: h };
+            mid.left = P(p / 2, cy);
+            mid.right = P(w - p / 2, cy);
+        } else if (form === "hexagon") {
+            path = collection.polyPath(poly([P(p, 0), P(w - p, 0), P(w, cy), P(w - p, h), P(p, h), P(0, cy)]), true);
+            area = { x: p, y: 0, w: w - 2 * p, h: h };
+        } else if (form === "cylinder") {
+            /* formSize is the full height of the top ellipse. */
+            var ry = Math.max(0, p / 2 - inset);
+            var rx = cx - inset;
+            var cap = " A " + f(rx) + " " + f(ry) + " 0 0 ";
+            path = "M " + f(x0) + " " + f(y0 + ry) + cap + "1 " + f(x1) + " " + f(y0 + ry)
+                + " V " + f(y1 - ry) + cap + "1 " + f(x0) + " " + f(y1 - ry) + " Z"
+                + " M " + f(x0) + " " + f(y0 + ry) + cap + "0 " + f(x1) + " " + f(y0 + ry);
+            area = { x: 0, y: p, w: w, h: h - 1.5 * p };
+        } else if (form === "document") {
+            /*
+             * The wave runs around the line y = h - formSize, which is where bottom-center sits.
+             * The right half rises by formSize and the left half falls to the bottom of the box.
+             */
+            var yc = Math.min(h - p, y1), amp = Math.max(0, p - inset), span = x1 - x0;
+            path = "M " + f(x0) + " " + f(y0) + " H " + f(x1) + " V " + f(yc)
+                + " Q " + f(x0 + 0.75 * span) + " " + f(yc - 2 * amp) + " " + f(cx) + " " + f(yc)
+                + " Q " + f(x0 + 0.25 * span) + " " + f(yc + 2 * amp) + " " + f(x0) + " " + f(yc) + " Z";
+            area = { x: 0, y: 0, w: w, h: h - 2 * p };
+            mid.bottom = P(cx, h - p);
+        } else if (form === "note") {
+            q = poly([P(0, 0), P(w - p, 0), P(w, p), P(w, h), P(0, h)]);
+            path = collection.polyPath(q, true) + " " + collection.polyPath([q[1], P(q[1].x, q[2].y), q[2]], false);
+            quarters = { topEnd: Math.min(0.75 * w, w - p), rightStart: Math.max(0.25 * h, p) };
+        } else if (form === "cloud") {
+            var sx = x1 - x0, sy = y1 - y0;
+            var X = function (v) { return f(x0 + v * sx); }, Y = function (v) { return f(y0 + v * sy); };
+            path = "M " + X(collection.CLOUD.start[0]) + " " + Y(collection.CLOUD.start[1]) + collection.CLOUD.curves.map(function (c) {
+                return " C " + X(c[0]) + " " + Y(c[1]) + " " + X(c[2]) + " " + Y(c[3]) + " " + X(c[4]) + " " + Y(c[5]);
+            }).join("") + " Z";
+            area = { x: 0.15 * w, y: 0.15 * h, w: 0.7 * w, h: 0.7 * h };
+        } else if (form === "person") {
+            /*
+             * formSize is the head diameter. The body starts three quarters of the way down the
+             * head, and its corner radius is limited so the box side midpoints stay on its
+             * straight sides.
+             */
+            var r = Math.max(0, p / 2 - inset);
+            var yb = y0 + 1.5 * r;
+            var dx = r * Math.sqrt(3) / 2;
+            var rb = Math.max(0, Math.min(r, cy - yb, cx - inset - dx));
+            var head = " A " + f(r) + " " + f(r) + " 0 1 1 ";
+            var corner = " A " + f(rb) + " " + f(rb) + " 0 0 1 ";
+            path = "M " + f(cx - dx) + " " + f(yb) + head + f(cx + dx) + " " + f(yb)
+                + " H " + f(x1 - rb) + corner + f(x1) + " " + f(yb + rb)
+                + " V " + f(y1 - rb) + corner + f(x1 - rb) + " " + f(y1)
+                + " H " + f(x0 + rb) + corner + f(x0) + " " + f(y1 - rb)
+                + " V " + f(yb + rb) + corner + f(x0 + rb) + " " + f(yb) + " Z";
+            area = { x: 0, y: p, w: w, h: h - p };
+        } else if (form === "package") {
+            var tab = collection.PACKAGE_TAB * w;
+            q = poly([P(0, 0), P(tab, 0), P(tab, p), P(w, p), P(w, h), P(0, h)]);
+            path = collection.polyPath(q, true) + " " + collection.polyPath([P(q[0].x, q[2].y), q[2]], false);
+            area = { x: 0, y: p, w: w, h: h - p };
+            mid.top = P(cx, p);
+            quarters = { topEndY: p, rightStart: Math.max(0.25 * h, p) };
+        } else if (form === "box3d") {
+            /* formSize is the depth: the front face is the box minus the depth on the top and right. */
+            q = poly([P(0, p), P(p, 0), P(w, 0), P(w, h - p), P(w - p, h), P(0, h)]);
+            var inner = P(q[4].x, q[0].y);
+            path = collection.polyPath(q, true) + " " + collection.polyPath([q[0], inner, q[4]], false) + " " + collection.polyPath([inner, q[2]], false);
+            area = { x: 0, y: p, w: w - p, h: h - p };
+            quarters = { topStart: Math.max(0.25 * w, p), rightEnd: Math.min(0.75 * h, h - p), bottomEnd: Math.min(0.75 * w, w - p), leftStart: Math.max(0.25 * h, p) };
+        } else {
+            var rr = Math.max(0, Math.min(collection.num(radius, 0), Math.min(w, h) / 2) - inset);
+            path = collection.roundedRectPath(x0, y0, w - 2 * inset, h - 2 * inset, rr);
+            quarters = {};
+        }
+
+        /* The four midpoints exist on every form; the quarter points only where the sides are straight. */
+        var outlets = [
+            { id: "top-center", x: mid.top.x, y: mid.top.y, direction: "top" },
+            { id: "middle-right", x: mid.right.x, y: mid.right.y, direction: "right" },
+            { id: "bottom-center", x: mid.bottom.x, y: mid.bottom.y, direction: "bottom" },
+            { id: "middle-left", x: mid.left.x, y: mid.left.y, direction: "left" }
+        ];
+        if (quarters) {
+            var at = function (name, fallback) { return typeof quarters[name] === "number" ? quarters[name] : fallback; };
+            outlets.push(
+                { id: "top-start", x: at("topStart", 0.25 * w), y: 0, direction: "top" },
+                { id: "top-end", x: at("topEnd", 0.75 * w), y: at("topEndY", 0), direction: "top" },
+                { id: "right-start", x: w, y: at("rightStart", 0.25 * h), direction: "right" },
+                { id: "right-end", x: w, y: at("rightEnd", 0.75 * h), direction: "right" },
+                { id: "bottom-start", x: 0.25 * w, y: h, direction: "bottom" },
+                { id: "bottom-end", x: at("bottomEnd", 0.75 * w), y: h, direction: "bottom" },
+                { id: "left-start", x: 0, y: at("leftStart", 0.25 * h), direction: "left" },
+                { id: "left-end", x: 0, y: 0.75 * h, direction: "left" }
+            );
+        }
+        area.w = Math.max(0, area.w);
+        area.h = Math.max(0, area.h);
+        return { form: form, path: path, area: area, outlets: outlets, param: p };
+    };
+
+    collection.nodePath = function (form, w, h, radius, formSize, strokeWidth) {
+        return collection.formGeometry(form, w, h, radius, formSize, strokeWidth).path;
+    };
+
+    /* The valleys of the cloud are sharp inward corners, where a mitred join would draw a spike. */
+    collection.nodeLineJoin = function (form) {
+        return form === "cloud" ? "round" : "miter";
+    };
+
+    collection.textArea = function (form, w, h, formSize) {
+        return collection.formGeometry(form, w, h, 0, formSize, 0).area;
+    };
+
+    collection.nodeOutletSpecs = function (form, w, h, formSize) {
+        return collection.formGeometry(form, w, h, 0, formSize, 0).outlets;
+    };
+
+    collection.nodeOutlets = function (form, w, h, formSize) {
+        return collection.nodeOutletSpecs(form, w, h, formSize).map(function (o) {
+            return new Outlet(o.id, "Bounding", o.x, o.y, o.direction);
+        });
+    };
+
+    /* The text area of a form minus the paddings, as the Bound the label is wrapped and aligned in. */
+    collection.nodeTextBound = function (form, box, formSize, paddingX, paddingY) {
+        var area = collection.textArea(form, box.w, box.h, formSize);
+        var px = Math.max(0, Math.min(collection.num(paddingX, 0), area.w / 2 - 1));
+        var py = Math.max(0, Math.min(collection.num(paddingY, 0), area.h / 2 - 1));
+        return new Bound(area.x + px, area.y + py, Math.max(1, area.w - 2 * px), Math.max(1, area.h - 2 * py));
+    };
+
+    /*
+     * "Fit to Text": the smallest box, in multiples of 20, whose text area holds a text of
+     * textW x textH with the paddings around it. The size is found by trying boxes rather than by
+     * inverting each form, because formSize is clamped against the box.
+     */
+    collection.FIT_STEP = 20;
+    collection.FIT_MAX = 4000;
+
+    collection.fitBox = function (form, textW, textH, formSize, paddingX, paddingY) {
+        var step = collection.FIT_STEP, max = collection.FIT_MAX;
+        var needW = Math.max(0, collection.num(textW, 0)) + 2 * Math.max(0, collection.num(paddingX, 0));
+        var needH = Math.max(0, collection.num(textH, 0)) + 2 * Math.max(0, collection.num(paddingY, 0));
+        var holds = function (w, h) {
+            var a = collection.textArea(form, w, h, formSize);
+            return { w: a.w >= needW, h: a.h >= needH };
+        };
+        var w = step, h = step;
+        while (w < max && !holds(w, max).w) w += step;
+        while (h < max && !holds(w, h).h) h += step;
+        while (w < max && !holds(w, h).w) w += step;
+        return { w: w, h: h };
+    };
+
+    /*
+     * Text block of a node (spec section 4): label, tag and description, stacked and aligned as
+     * one block in the text area. PlainTextContent wraps a text by measuring it in its own <text>
+     * element, and a behaviour cannot read the size of another element that has not been drawn
+     * yet. So the layout measures the three parts itself, then gives each part a bound of exactly
+     * its own height: the engine has nothing left to align vertically and only wraps.
+     */
+    collection.textValue = function (v) {
+        var s = v && v.value != null ? v.value : v;
+        return s == null ? "" : String(s);
+    };
+
+    collection.fontPx = function (font) {
+        var size = font && font.size ? parseInt(font.size, 10) : NaN;
+        return isNaN(size) || size <= 0 ? 14 : size;
+    };
+
+    /*
+     * Size of a wrapped text without a DOM: 0.55 of the font size per character and 1.2 per line,
+     * broken at spaces as the engine does. Used on a hidden page, where an SVG text measures 0,
+     * and by the sandbox tests.
+     */
+    collection.estimateTextSize = function (text, font, width) {
+        var size = collection.fontPx(font);
+        var unit = size * 0.55, lineHeight = Math.ceil(size * 1.2);
+        var limit = collection.num(width, Infinity);
+        var widest = 0, count = 0;
+        collection.textValue(text).split("\n").forEach(function (line) {
+            if (!line.length) {
+                if (count > 0) count++;
+                return;
+            }
+            var current = "";
+            line.split(" ").forEach(function (word) {
+                var next = current.length ? current + " " + word : word;
+                if (current.length && next.length * unit >= limit) {
+                    widest = Math.max(widest, current.length * unit);
+                    count++;
+                    current = word;
+                } else {
+                    current = next;
+                }
+            });
+            widest = Math.max(widest, current.length * unit);
+            count++;
+        });
+        return { w: widest, h: count * lineHeight };
+    };
+
+    /*
+     * Size of a text wrapped at `width`, measured the way PlainTextContent draws it: the engine's
+     * own wrapping function runs on a probe <text> that is added beside the host element for the
+     * time of the measurement. Without a rendered host the estimate is returned and `exact` is
+     * false.
+     */
+    collection.measureText = function (text, font, width, host) {
+        var value = collection.textValue(text);
+        if (!value.trim()) return { w: 0, h: 0, exact: true };
+        var probe = null;
+        try {
+            var parent = host && host.localName === "text" ? host.parentNode : host;
+            if (parent && parent.ownerDocument && typeof F !== "undefined" && F.buildTextWrapDomContent) {
+                probe = parent.ownerDocument.createElementNS("http://www.w3.org/2000/svg", "text");
+                probe.style.setProperty("font-family", font.family);
+                probe.style.setProperty("font-size", font.size);
+                probe.style.setProperty("font-weight", font.weight);
+                probe.style.setProperty("font-style", font.style);
+                parent.appendChild(probe);
+                var content = F.buildTextWrapDomContent(probe, value, width, null);
+                while (probe.firstChild) probe.removeChild(probe.firstChild);
+                probe.appendChild(content);
+                var box = probe.getBBox();
+                if (box.width > 0 && box.height > 0) return { w: box.width, h: box.height, exact: true };
+            }
+        } catch (e) {
+        } finally {
+            if (probe && probe.parentNode) probe.parentNode.removeChild(probe);
+        }
+        var estimate = collection.estimateTextSize(value, font, width);
+        return { w: estimate.w, h: estimate.h, exact: false };
+    };
+
+    collection.TEXT_ORDER = {
+        below: ["label", "tag", "description"],
+        above: ["tag", "label", "description"]
+    };
+
+    /*
+     * Stacks the parts that have a height in `area`, `gap` apart, and places the block by the
+     * vertical alignment (0 top, 1 middle, 2 bottom). A part without a height takes no space and
+     * gets an empty bound at the place where it would appear.
+     */
+    collection.textBlockLayout = function (sizes, area, gap, tagPosition, vAlign) {
+        var order = collection.TEXT_ORDER[tagPosition] || collection.TEXT_ORDER.below;
+        var space = Math.max(0, collection.num(gap, 0));
+        var shown = order.filter(function (part) { return sizes[part] && sizes[part].h > 0; });
+        var height = 0, width = 0;
+        shown.forEach(function (part, i) {
+            height += sizes[part].h + (i > 0 ? space : 0);
+            width = Math.max(width, sizes[part].w);
+        });
+        var v = vAlign === 0 || vAlign === 2 ? vAlign : 1;
+        var y = area.y + (area.h - height) * v / 2;
+        var layout = { w: width, h: height, top: y };
+        var placed = 0;
+        order.forEach(function (part) {
+            var h = sizes[part] && sizes[part].h > 0 ? sizes[part].h : 0;
+            if (h > 0 && placed > 0) y += space;
+            layout[part] = new Bound(area.x, y, area.w, h);
+            if (h > 0) {
+                y += h;
+                placed++;
+            }
+        });
+        return layout;
+    };
+
+    /*
+     * The layout of a node's text block. Every behaviour and edit bound of the three texts calls
+     * this with the same arguments, so the last result is kept for a moment: one property change
+     * asks for it up to six times. The result is not kept longer, because the same texts measure
+     * differently once a font has finished loading.
+     */
+    collection.TEXT_BLOCK_KEEP_MS = 250;
+
+    collection.nodeTextBlock = function (label, tag, description, textFont, tagFont, descriptionFont, tagPosition, textAlign, form, box, formSize, paddingX, paddingY, gap) {
+        var position = tagPosition && tagPosition.value === "above" ? "above" : "below";
+        var area = collection.nodeTextBound(form && form.value, box, formSize && formSize.value, paddingX && paddingX.value, paddingY && paddingY.value);
+        var key = [collection.textValue(label), collection.textValue(tag), collection.textValue(description),
+            String(textFont), String(tagFont), String(descriptionFont), position, textAlign ? textAlign.h + "," + textAlign.v : "",
+            area.x, area.y, area.w, area.h, gap && gap.value].join("\u0001");
+        var now = Date.now();
+        var last = collection.lastTextBlock;
+        if (last && last.key === key && now - last.at < collection.TEXT_BLOCK_KEEP_MS) return last.block;
+
+        var host = typeof F !== "undefined" ? F._target : null;
+        var sizes = {
+            label: collection.measureText(label, textFont, area.w, host),
+            tag: collection.measureText(tag, tagFont, area.w, host),
+            description: collection.measureText(description, descriptionFont, area.w, host)
+        };
+        var block = collection.textBlockLayout(sizes, area, gap && gap.value, position, textAlign ? textAlign.v : 1);
+        var exact = sizes.label.exact && sizes.tag.exact && sizes.description.exact;
+        collection.lastTextBlock = exact ? { key: key, at: now, block: block } : null;
+        return block;
+    };
+
+    /* An empty part is still edited in a box of one line, at the place where it will appear. */
+    collection.textEditBound = function (block, part, font) {
+        var b = block[part];
+        return new Bound(b.x, b.y, b.w, Math.max(b.h, Math.ceil(collection.fontPx(font) * 1.2)));
+    };
+
+    collection.shapeTextBlock = function (shape) {
+        var p = function (name) { return shape.getProperty(name); };
+        if (typeof F !== "undefined") F._target = shape.svg;
+        collection.lastTextBlock = null;
+        return collection.nodeTextBlock(p("label"), p("tag"), p("description"), p("textFont"), p("tagFont"), p("descriptionFont"),
+            p("tagPosition"), p("textAlign"), p("form"), p("box"), p("formSize"), p("paddingX"), p("paddingY"), p("gap"));
+    };
+
+    /*
+     * The block is measured as it is wrapped now, so a box that is wider than its lines shrinks to
+     * them and the height follows the line count. When the box grows for a word that did not fit,
+     * the other lines re-wrap, so the fit is repeated until the box stops changing.
+     */
+    collection.fitNodeToText = function (shape) {
+        for (var pass = 0; pass < 3; pass++) {
+            var size = collection.shapeTextBlock(shape);
+            var box = shape.getProperty("box");
+            var fit = collection.fitBox(shape.getProperty("form").value, size.w, size.h, shape.getProperty("formSize").value,
+                shape.getProperty("paddingX").value, shape.getProperty("paddingY").value);
+            if (fit.w === box.w && fit.h === box.h) return;
+            shape.setProperty("box", new Dimension(fit.w, fit.h));
+        }
+    };
+
+    /*
+     * Form styles (spec sections 5 and 6.1): the form, its default box and formSize at the 14 px
+     * default font. The shortcuts read this table through the three helpers below, and so does the
+     * thumbnail script. "pill" is a rectangle whose radius is half its height and "circle" an
+     * ellipse with a square box.
+     */
+    collection.FORM_STYLES = {
+        pill: { form: "rectangle", box: [160, 60], size: 20, pill: true },
+        ellipse: { form: "ellipse", box: [160, 60], size: 20 },
+        circle: { form: "ellipse", box: [80, 80], size: 20 },
+        diamond: { form: "diamond", box: [160, 100], size: 20 },
+        parallelogram: { form: "parallelogram", box: [160, 60], size: 20 },
+        hexagon: { form: "hexagon", box: [160, 60], size: 20 },
+        cylinder: { form: "cylinder", box: [120, 100], size: 20 },
+        document: { form: "document", box: [160, 80], size: 10 },
+        note: { form: "note", box: [160, 80], size: 20 },
+        cloud: { form: "cloud", box: [180, 120], size: 20 },
+        person: { form: "person", box: [160, 140], size: 60 },
+        package: { form: "package", box: [160, 100], size: 20 },
+        box3d: { form: "box3d", box: [160, 100], size: 10 }
+    };
+
+    collection.formStyle = function (id) {
+        return collection.FORM_STYLES[id] || { form: "rectangle", box: [160, 60], size: 20 };
+    };
+
+    collection.formStyleBox = function (id) {
+        var s = collection.formStyle(id);
+        return new Dimension(collection.gridPx(s.box[0]), collection.gridPx(s.box[1]));
+    };
+
+    collection.formStyleSize = function (id) {
+        return new Num(collection.gridPx(collection.formStyle(id).size));
+    };
+
+    /* The pill radius is half the height of its box. */
+    collection.formStyleRadius = function (id) {
+        var s = collection.formStyle(id);
+        return s.pill ? collection.radiusHandle(collection.gridPx(s.box[1]) / 2) : collection.radiusHandle();
+    };
+
+    /*
+     * Colour and content styles of node (spec section 6.1). A paint is a token name, "none"
+     * (transparent), or "tint:<hue>" and "strong:<hue>" from the hue table. `sub` paints the tag
+     * and the description. The shortcuts, the "Color: ..." actions, the thumbnail script and the
+     * tests all read this one table, so a style and its action cannot write different values.
+     *
+     * The text styles have no outline: both paints are transparent, because a stroke width of 0
+     * breaks Pencil's stroke toolbar. They also drop the paddings, so the text starts at the
+     * corner of the box.
+     */
+    collection.TRANSPARENT = "#FFFFFF00";
+
+    collection.NODE_STYLES = {
+        neutral: { fill: "surface", stroke: "ink", text: "ink", sub: "muted" },
+        accent: { fill: "accentTint", stroke: "accent", text: "ink", sub: "muted" },
+        accent_solid: { fill: "accent", stroke: "accent", text: "onAccent", sub: "onAccent" },
+        placeholder: { fill: "none", stroke: "muted", text: "muted", sub: "muted", dash: "5,5" },
+        gray: { fill: "tint:gray", stroke: "strong:gray", text: "ink", sub: "muted" },
+        blue: { fill: "tint:blue", stroke: "strong:blue", text: "ink", sub: "muted" },
+        teal: { fill: "tint:teal", stroke: "strong:teal", text: "ink", sub: "muted" },
+        green: { fill: "tint:green", stroke: "strong:green", text: "ink", sub: "muted" },
+        yellow: { fill: "tint:yellow", stroke: "strong:yellow", text: "ink", sub: "muted" },
+        orange: { fill: "tint:orange", stroke: "strong:orange", text: "ink", sub: "muted" },
+        red: { fill: "tint:red", stroke: "strong:red", text: "ink", sub: "muted" },
+        pink: { fill: "tint:pink", stroke: "strong:pink", text: "ink", sub: "muted" },
+        text: { fill: "none", stroke: "none", text: "ink", sub: "muted", box: [160, 20], font: ["text"], align: [1, 1], padding: [0, 0] },
+        title: { fill: "none", stroke: "none", text: "ink", sub: "muted", box: [400, 40], font: ["title", "600"], align: [0, 0], padding: [0, 0] },
+        caption: { fill: "none", stroke: "none", text: "muted", sub: "muted", box: [160, 20], font: ["caption"], align: [0, 0], padding: [0, 0] },
+        c4_person: { fill: "accent", stroke: "accent", text: "onAccent", sub: "onAccent", form: "person", size: 60, box: [240, 160], font: ["text", "600"] },
+        c4_system: { fill: "accent", stroke: "accent", text: "onAccent", sub: "onAccent", form: "rectangle", size: 20, box: [240, 120], font: ["text", "600"] },
+        c4_container: { fill: "accentTint", stroke: "accent", text: "ink", sub: "muted", form: "rectangle", size: 20, box: [240, 120], font: ["text", "600"] },
+        c4_component: { fill: "surface", stroke: "accent", text: "ink", sub: "muted", form: "rectangle", size: 20, box: [240, 120], font: ["text", "600"] },
+        c4_external: { fill: "tint:gray", stroke: "strong:gray", text: "ink", sub: "muted", form: "rectangle", size: 20, box: [240, 120], font: ["text", "600"] },
+        state_start: { fill: "ink", stroke: "ink", text: "surface", sub: "surface", form: "ellipse", size: 20, box: [20, 20] }
+    };
+
+    /* The styles that only recolour a node. Each has a "Color: ..." action. */
+    collection.NODE_COLOR_STYLES = ["neutral", "accent", "accent_solid", "placeholder", "gray", "blue", "teal", "green", "yellow", "orange", "red", "pink"];
+
+    /*
+     * "pale:<hue>" is the hue's tint at half strength over the surface, and "pale:accent" the
+     * accent tint at half strength. A container is filled with it, so a node in the tint of the
+     * same hue still stands out inside.
+     */
+    collection.paint = function (spec) {
+        if (spec === "none") return Color.fromString(collection.TRANSPARENT);
+        if (spec === "pale:accent") return collection.mix(collection.token("accentTint"), collection.token("surface"), 0.5);
+        var m = /^(tint|strong|pale):([a-z]+)$/.exec(spec || "");
+        if (!m) return collection.token(spec);
+        if (m[1] === "pale") return collection.mix(collection.hue(m[2], "tint"), collection.token("surface"), 0.5);
+        return collection.hue(m[2], m[1]);
+    };
+
+    collection.nodeStyle = function (id) {
+        return collection.NODE_STYLES[id] || collection.NODE_STYLES.neutral;
+    };
+
+    /* slot is "fill", "stroke", "text" or "sub". */
+    collection.nodeStyleColor = function (id, slot) {
+        return collection.paint(collection.nodeStyle(id)[slot]);
+    };
+
+    collection.nodeStyleStroke = function (id) {
+        return collection.strokeOf(undefined, collection.nodeStyle(id).dash);
+    };
+
+    collection.nodeStyleBox = function (id) {
+        var box = collection.nodeStyle(id).box || [160, 60];
+        return new Dimension(collection.gridPx(box[0]), collection.gridPx(box[1]));
+    };
+
+    collection.nodeStyleSize = function (id) {
+        return new Num(collection.gridPx(collection.nodeStyle(id).size || 20));
+    };
+
+    collection.nodeStyleFont = function (id) {
+        var font = collection.nodeStyle(id).font || ["text"];
+        return collection.font(font[0], font[1]);
+    };
+
+    collection.nodeStyleAlign = function (id) {
+        var align = collection.nodeStyle(id).align || [1, 1];
+        return new Alignment(align[0], align[1]);
+    };
+
+    collection.nodeStylePadding = function (id, axis) {
+        var padding = collection.nodeStyle(id).padding || [12, 8];
+        return new Num(padding[axis === "y" ? 1 : 0]);
+    };
+
+    /* The six values every colour style writes, keyed by property name. */
+    collection.nodeStyleColors = function (id) {
+        return {
+            fillColor: collection.nodeStyleColor(id, "fill"),
+            strokeColor: collection.nodeStyleColor(id, "stroke"),
+            strokeStyle: collection.nodeStyleStroke(id),
+            textColor: collection.nodeStyleColor(id, "text"),
+            tagColor: collection.nodeStyleColor(id, "sub"),
+            descriptionColor: collection.nodeStyleColor(id, "sub")
+        };
+    };
+
+    collection.applyNodeColors = function (shape, id) {
+        var values = collection.nodeStyleColors(id);
+        for (var name in values) shape.setProperty(name, values[name]);
+    };
+
+    /*
+     * Container (spec section 6.2): a frame with a single-line title and one of four headers.
+     * containerGeometry describes a header kind once: the fill, the band, the edge with its
+     * divider, the place of the title and the outlets.
+     *
+     * The fill and the band are drawn on the box itself. The edge is stroked inside the box, on
+     * the outline moved inward by half the stroke width (ADR 0009), so two containers that touch
+     * never draw outside their boxes. The divider between the header and the body is part of the
+     * edge path: it takes the colour and the dash of the edge, and it lies inside the header, so
+     * the body starts exactly at headerSize.
+     *
+     * The top and the left band share one outline. It is written in band coordinates (a along
+     * the band, b into the box) and mapped onto the page; for the left band the map is a mirror,
+     * which is why the arcs take the other sweep flag there.
+     */
+    collection.HEADERS = ["top", "left", "label", "tab"];
+
+    /* The lower right corner of a tab is cut, as on a UML frame. */
+    collection.TAB_CUT = 8;
+
+    collection.headerName = function (header) {
+        return collection.HEADERS.indexOf(header) >= 0 ? header : "label";
+    };
+
+    /* How far a corner of radius r pulls the outline in, at distance d from the adjoining side. */
+    collection.cornerInset = function (d, r) {
+        if (r <= 0 || d >= r) return 0;
+        var k = r - Math.max(0, d);
+        return r - Math.sqrt(Math.max(0, r * r - k * k));
+    };
+
+    collection.containerGeometry = function (header, w, h, radius, headerSize, strokeWidth, titleWidth, paddingX) {
+        header = collection.headerName(header);
+        w = Math.max(0, collection.num(w, 0));
+        h = Math.max(0, collection.num(h, 0));
+        var f = collection.fmt;
+        var sw = Math.max(0, collection.num(strokeWidth, 0));
+        var inset = Math.min(sw / 2, w / 2, h / 2);
+        var r = Math.max(0, Math.min(collection.num(radius, 0), w / 2, h / 2));
+        var rr = Math.max(0, r - inset);
+        var px = Math.max(0, collection.num(paddingX, 0));
+        var left = header === "left";
+        var along = left ? h : w, across = left ? w : h;
+        /* The header ends before the far corners, so its outline needs the near corners only. */
+        var size = Math.max(0, Math.min(collection.num(headerSize, 0), across - r));
+        var pt = function (a, b) { return left ? f(b) + " " + f(a) : f(a) + " " + f(b); };
+        var arcTo = function (rad, a, b) { return " A " + f(rad) + " " + f(rad) + " 0 0 " + (left ? 0 : 1) + " " + pt(a, b); };
+        var line = size - sw / 2;
+        var drawn = size > 0 && line > inset;
+        var band = "", divider = "", tab = 0, cut = 0;
+
+        if (header === "top" || header === "left") {
+            if (size > 0) {
+                var c = collection.cornerInset(size, r), e = Math.min(size, r);
+                band = "M " + pt(c, size) + (size > r ? " L " + pt(0, r) : "") + (r > 0 ? arcTo(r, r, 0) : "")
+                    + " L " + pt(along - r, 0) + (r > 0 ? arcTo(r, along - c, e) : "") + (size > r ? " L " + pt(along, size) : "") + " Z";
+            }
+            if (drawn) {
+                var cd = collection.cornerInset(line - inset, rr);
+                divider = " M " + pt(inset + cd, line) + " L " + pt(along - inset - cd, line);
+            }
+        } else if (header === "tab") {
+            cut = Math.min(collection.TAB_CUT, size / 2);
+            tab = Math.ceil(collection.num(titleWidth, 0)) + 2 * px + cut;
+            tab = Math.max(0, Math.min(Math.max(tab, r + cut), w - r));
+            if (size > 0 && tab > 0) {
+                var ct = collection.cornerInset(size, r);
+                band = "M " + pt(ct, size) + (size > r ? " L " + pt(0, r) : "") + (r > 0 ? arcTo(r, r, 0) : "")
+                    + " L " + pt(tab, 0) + " L " + pt(tab, size - cut) + " L " + pt(tab - cut, size) + " Z";
+            }
+            if (drawn && tab > 0) {
+                /* The tab's right and lower sides, moved inward by half the stroke. */
+                var half = sw / 2, k = half * (Math.SQRT2 - 1);
+                divider = " M " + pt(tab - half, inset) + " L " + pt(tab - half, size - cut - k)
+                    + " L " + pt(tab - cut - k, line) + " L " + pt(inset + collection.cornerInset(line - inset, rr), line);
+            }
+        }
+
+        var titleWidthMax = header === "tab" ? tab - 2 * px - cut : along - 2 * px;
+        return {
+            header: header,
+            fill: collection.roundedRectPath(0, 0, w, h, r),
+            band: band,
+            edge: collection.roundedRectPath(inset, inset, w - 2 * inset, h - 2 * inset, rr) + divider,
+            size: size,
+            tab: tab,
+            rotated: left,
+            /* In the title's own frame: for the left band that frame is turned by -90 degrees. */
+            title: { x: px, y: 0, w: Math.max(1, titleWidthMax), h: size },
+            transform: left ? "translate(0," + f(h) + ") rotate(-90)" : "translate(0,0)",
+            outlets: collection.nodeOutletSpecs("rectangle", w, h, 0)
+        };
+    };
+
+    /*
+     * Adapter for the container's behaviours: takes the property objects, so each behaviour names
+     * every property its drawing depends on. Only the tab needs the width of the title, which is
+     * measured as the node's texts are. A measured result is kept for a moment, as in
+     * nodeTextBlock, because six behaviours ask for it after one change.
+     */
+    collection.containerParts = function (header, box, radius, headerSize, strokeStyle, title, textFont, paddingX) {
+        var kind = collection.headerName(header && header.value);
+        var isTab = kind === "tab";
+        var inputs = [kind, box ? box.w : 0, box ? box.h : 0, radius ? radius.x : 0, headerSize ? headerSize.value : 0,
+            strokeStyle ? strokeStyle.w : 1, paddingX ? paddingX.value : 0];
+        if (isTab) inputs.push(collection.textValue(title), String(textFont));
+        var key = inputs.join("\u0001");
+        var now = Date.now();
+        var last = collection.lastContainer;
+        if (last && last.key === key && (!isTab || now - last.at < collection.TEXT_BLOCK_KEEP_MS)) return last.parts;
+
+        var measured = isTab
+            ? collection.measureText(title, textFont, 100000, typeof F !== "undefined" ? F._target : null)
+            : { w: 0, exact: true };
+        var parts = collection.containerGeometry(kind, inputs[1], inputs[2], inputs[3], inputs[4], inputs[5], measured.w, inputs[6]);
+        collection.lastContainer = measured.exact ? { key: key, at: now, parts: parts } : null;
+        return parts;
+    };
+
+    collection.containerTitleBound = function (parts) {
+        return new Bound(parts.title.x, parts.title.y, parts.title.w, parts.title.h);
+    };
+
+    /*
+     * The on-canvas editor is never rotated. For the left band it opens across the band, at the
+     * middle of its height.
+     */
+    collection.containerEditBound = function (parts, box, font) {
+        var lineHeight = Math.ceil(collection.fontPx(font) * 1.2) + 8;
+        if (parts.rotated) {
+            return new Bound(0, Math.round((box.h - lineHeight) / 2), Math.max(parts.size, Math.min(box.w, 160)), lineHeight);
+        }
+        return new Bound(parts.title.x, parts.title.y, Math.max(parts.title.w, 80), Math.max(parts.title.h, lineHeight));
+    };
+
+    collection.containerOutlets = function (w, h) {
+        return collection.containerGeometry("label", w, h, 0, 0, 0, 0, 0).outlets.map(function (o) {
+            return new Outlet(o.id, "Bounding", o.x, o.y, o.direction);
+        });
+    };
+
+    /*
+     * Styles of container (spec section 6.2). The first ten rows are colour looks with a
+     * "Color: ..." action each; the other seven are the named styles. `band` paints the header.
+     * Lanes and pools have square corners, because they are stacked edge to edge.
+     */
+    collection.CONTAINER_STYLES = {
+        neutral: { fill: "wash", stroke: "muted", band: "band", text: "ink" },
+        accent: { fill: "pale:accent", stroke: "accent", band: "accentTint", text: "ink" },
+        gray: { fill: "pale:gray", stroke: "strong:gray", band: "tint:gray", text: "ink" },
+        blue: { fill: "pale:blue", stroke: "strong:blue", band: "tint:blue", text: "ink" },
+        teal: { fill: "pale:teal", stroke: "strong:teal", band: "tint:teal", text: "ink" },
+        green: { fill: "pale:green", stroke: "strong:green", band: "tint:green", text: "ink" },
+        yellow: { fill: "pale:yellow", stroke: "strong:yellow", band: "tint:yellow", text: "ink" },
+        orange: { fill: "pale:orange", stroke: "strong:orange", band: "tint:orange", text: "ink" },
+        red: { fill: "pale:red", stroke: "strong:red", band: "tint:red", text: "ink" },
+        pink: { fill: "pale:pink", stroke: "strong:pink", band: "tint:pink", text: "ink" },
+        boundary: { fill: "none", stroke: "muted", band: "band", text: "ink", dash: "5,5", header: "label", box: [400, 300], title: "Boundary" },
+        zone: { fill: "wash", stroke: "none", band: "band", text: "ink", header: "label", box: [400, 300], title: "Zone" },
+        lane_horizontal: { fill: "wash", stroke: "muted", band: "band", text: "ink", header: "left", box: [600, 160], title: "Lane", align: [1, 1], square: true },
+        lane_vertical: { fill: "wash", stroke: "muted", band: "band", text: "ink", header: "top", box: [240, 600], title: "Lane", align: [1, 1], square: true },
+        pool: { fill: "wash", stroke: "muted", band: "band", text: "ink", header: "left", box: [640, 480], title: "Pool", align: [1, 1], square: true },
+        frame: { fill: "none", stroke: "muted", band: "band", text: "ink", header: "tab", size: 30, box: [400, 300], title: "Frame" },
+        legend: { fill: "surface", stroke: "muted", band: "band", text: "ink", header: "label", box: [240, 160], title: "Legend" }
+    };
+
+    collection.CONTAINER_COLOR_STYLES = ["neutral", "accent", "gray", "blue", "teal", "green", "yellow", "orange", "red", "pink"];
+
+    collection.containerStyle = function (id) {
+        return collection.CONTAINER_STYLES[id] || collection.CONTAINER_STYLES.neutral;
+    };
+
+    /* The values a named style of container writes, keyed by property name. */
+    collection.containerStyleValues = function (id) {
+        var s = collection.containerStyle(id);
+        var box = s.box || [400, 300];
+        var align = s.align || [0, 1];
+        return {
+            fillColor: collection.paint(s.fill),
+            strokeColor: collection.paint(s.stroke),
+            headerFillColor: collection.paint(s.band),
+            textColor: collection.paint(s.text),
+            strokeStyle: collection.strokeOf(1, s.dash),
+            box: new Dimension(collection.gridPx(box[0]), collection.gridPx(box[1])),
+            headerSize: new Num(collection.gridPx(s.size || 40)),
+            radius: s.square ? collection.radiusHandle(0) : collection.radiusHandle(),
+            textAlign: new Alignment(align[0], align[1])
+        };
+    };
+
+    /*
+     * A "Color: ..." action recolours a container and keeps what it is. A fill or an edge that
+     * is transparent stays transparent, so a boundary stays an outline and a zone stays without
+     * an edge, and the line style is not written, so a dashed edge stays dashed.
+     */
+    collection.applyContainerColors = function (shape, id) {
+        var values = collection.containerStyleValues(id);
+        ["fillColor", "strokeColor"].forEach(function (name) {
+            var current = shape.getProperty(name);
+            if (!current || current.a > 0) shape.setProperty(name, values[name]);
+        });
+        shape.setProperty("headerFillColor", values.headerFillColor);
+        shape.setProperty("textColor", values.textColor);
+    };
+
+    /*
+     * Connector routing (spec section 7). A side is the direction in which the line leaves the
+     * node at that end, as an outward unit vector.
+     */
+    collection.SIDES = {
+        top: { x: 0, y: -1 },
+        right: { x: 1, y: 0 },
+        bottom: { x: 0, y: 1 },
+        left: { x: -1, y: 0 }
+    };
+    collection.OPPOSITE_SIDE = { top: "bottom", right: "left", bottom: "top", left: "right" };
+
+    /*
+     * Markers that cover the line end, with their length in units of markerSize. The line is
+     * shortened under them so its stroke does not show through or past the marker (spec section 7.4).
+     */
+    collection.CLOSED_MARKERS = { arrow: 1, triangle: 1.4, diamond: 1.8, diamond_open: 1.8, dot: 0.8, circle: 0.8 };
+
+    /*
+     * Side of an attached pin, read from the via point the engine stores on the property node
+     * (Connector.calculateViaPoint). Outlets of this collection carry a direction, so the via
+     * point is 10 px outward and the dominant axis of via - pin is the outlet's side.
+     * The values arrive as attribute strings. 0 is a valid coordinate.
+     */
+    collection.viaSide = function (pin) {
+        var meta = pin ? pin.meta : null;
+        if (!meta || !meta.connectedShapeId) return null;
+        var vx = parseFloat(meta.viax);
+        var vy = parseFloat(meta.viay);
+        if (isNaN(vx) || isNaN(vy)) return null;
+        var dx = vx - pin.x;
+        var dy = vy - pin.y;
+        if (dx === 0 && dy === 0) return null;
+        if (Math.abs(dx) >= Math.abs(dy)) return dx > 0 ? "right" : "left";
+        return dy > 0 ? "bottom" : "top";
+    };
+
+    /* Explicit side, then the via point of an attached pin, then the geometry of the two pins. */
+    collection.resolveSides = function (start, end, startSide, endSide) {
+        var dx = end.x - start.x;
+        var dy = end.y - start.y;
+        var fromGeometry = Math.abs(dx) >= Math.abs(dy) ? (dx >= 0 ? "right" : "left") : (dy >= 0 ? "bottom" : "top");
+        return {
+            start: collection.SIDES[startSide] ? startSide : (collection.viaSide(start) || fromGeometry),
+            end: collection.SIDES[endSide] ? endSide : (collection.viaSide(end) || collection.OPPOSITE_SIDE[fromGeometry])
+        };
+    };
+
+    /* The corner points of an orthogonal route before simplification (table of spec section 7.3). */
+    collection.orthogonalPoints = function (S, E, startSide, endSide, stub, bend) {
+        var dS = collection.SIDES[startSide];
+        var dE = collection.SIDES[endSide];
+        var A = { x: S.x + stub * dS.x, y: S.y + stub * dS.y };
+        var B = { x: E.x + stub * dE.x, y: E.y + stub * dE.y };
+        var startHorizontal = dS.x !== 0;
+        var endHorizontal = dE.x !== 0;
+
+        /* u is the axis the line leaves along, v the other one. */
+        function at(u, v) {
+            return startHorizontal ? { x: u, y: v } : { x: v, y: u };
+        }
+        function u(p) { return startHorizontal ? p.x : p.y; }
+        function v(p) { return startHorizontal ? p.y : p.x; }
+
+        if (startHorizontal === endHorizontal) {
+            var sign = startHorizontal ? dS.x : dS.y;
+            var endSign = startHorizontal ? dE.x : dE.y;
+            if (sign === endSign) {
+                var far = sign > 0 ? Math.max(u(A), u(B)) : Math.min(u(A), u(B));
+                return [S, at(far, v(S)), at(far, v(E)), E];
+            }
+            if ((u(B) - u(A)) * sign >= 0) {
+                var mid = u(A) + bend * (u(B) - u(A));
+                return [S, at(mid, v(S)), at(mid, v(E)), E];
+            }
+            var across = v(A) + bend * (v(B) - v(A));
+            return [S, A, at(u(A), across), at(u(B), across), B, E];
+        }
+
+        var C = at(u(E), v(S));
+        var aheadOfA = (C.x - A.x) * dS.x + (C.y - A.y) * dS.y >= 0;
+        var aheadOfB = (C.x - B.x) * dE.x + (C.y - B.y) * dE.y >= 0;
+        if (aheadOfA && aheadOfB) return [S, C, E];
+        return [S, A, at(u(A), v(B)), B, E];
+    };
+
+    /* Removes repeated points and the middle point of three points on one line. */
+    collection.simplifyPoints = function (points) {
+        var out = [];
+        points.forEach(function (p) {
+            var last = out[out.length - 1];
+            if (last && Math.abs(last.x - p.x) < 0.01 && Math.abs(last.y - p.y) < 0.01) return;
+            out.push({ x: p.x, y: p.y });
+        });
+        var changed = true;
+        while (changed && out.length > 2) {
+            changed = false;
+            for (var i = 1; i < out.length - 1; i++) {
+                var a = out[i - 1], b = out[i], c = out[i + 1];
+                var cross = (b.x - a.x) * (c.y - b.y) - (b.y - a.y) * (c.x - b.x);
+                if (Math.abs(cross) < 0.01) {
+                    out.splice(i, 1);
+                    changed = true;
+                    break;
+                }
+            }
+        }
+        if (out.length > 1) {
+            var first = out[0], final = out[out.length - 1];
+            if (out.length === 2 && Math.abs(first.x - final.x) < 0.01 && Math.abs(first.y - final.y) < 0.01) out.pop();
+        }
+        return out;
+    };
+
+    collection.unit = function (from, to, fallback) {
+        var dx = to.x - from.x;
+        var dy = to.y - from.y;
+        var l = Math.sqrt(dx * dx + dy * dy);
+        return l < 0.01 ? fallback : { x: dx / l, y: dy / l };
+    };
+
+    /* A polyline with each corner rounded by `radius`, limited to half of the shorter adjoining segment. */
+    collection.roundedPolyline = function (points, radius) {
+        var f = collection.fmt;
+        var d = "M " + f(points[0].x) + " " + f(points[0].y);
+        for (var i = 1; i < points.length - 1; i++) {
+            var q = points[i - 1], p = points[i], n = points[i + 1];
+            var l1 = Math.sqrt((p.x - q.x) * (p.x - q.x) + (p.y - q.y) * (p.y - q.y));
+            var l2 = Math.sqrt((n.x - p.x) * (n.x - p.x) + (n.y - p.y) * (n.y - p.y));
+            var r = Math.min(radius, l1 / 2, l2 / 2);
+            if (r < 0.5) {
+                d += " L " + f(p.x) + " " + f(p.y);
+                continue;
+            }
+            var ax = p.x + (q.x - p.x) / l1 * r, ay = p.y + (q.y - p.y) / l1 * r;
+            var bx = p.x + (n.x - p.x) / l2 * r, by = p.y + (n.y - p.y) / l2 * r;
+            var cross = (p.x - q.x) * (n.y - p.y) - (p.y - q.y) * (n.x - p.x);
+            d += " L " + f(ax) + " " + f(ay) + " A " + f(r) + " " + f(r) + " 0 0 " + (cross > 0 ? 1 : 0) + " " + f(bx) + " " + f(by);
+        }
+        var last = points[points.length - 1];
+        return d + " L " + f(last.x) + " " + f(last.y);
+    };
+
+    /*
+     * A convex polygon moved inward by `distance`, limited to 80% of its inradius so it never
+     * turns inside out. Hollow markers are stroked on this polygon, which keeps the outer edge of
+     * their stroke on the nominal outline and the tip on the pin.
+     */
+    collection.insetPolygon = function (points, distance) {
+        var n = points.length, area = 0, perimeter = 0, i;
+        for (i = 0; i < n; i++) {
+            var a = points[i], b = points[(i + 1) % n];
+            area += a.x * b.y - b.x * a.y;
+            perimeter += Math.sqrt((b.x - a.x) * (b.x - a.x) + (b.y - a.y) * (b.y - a.y));
+        }
+        area /= 2;
+        if (Math.abs(area) < 0.01 || perimeter < 0.01) return points;
+        var d = Math.max(0, Math.min(distance, 0.8 * 2 * Math.abs(area) / perimeter));
+        var sign = area > 0 ? 1 : -1;
+        var lines = [];
+        for (i = 0; i < n; i++) {
+            var p = points[i], q = points[(i + 1) % n];
+            var l = Math.sqrt((q.x - p.x) * (q.x - p.x) + (q.y - p.y) * (q.y - p.y)) || 1;
+            var ex = (q.x - p.x) / l, ey = (q.y - p.y) / l;
+            lines.push({ x: p.x - sign * ey * d, y: p.y + sign * ex * d, ex: ex, ey: ey });
+        }
+        var out = [];
+        for (i = 0; i < n; i++) {
+            var m = lines[(i + n - 1) % n], k = lines[i];
+            var cross = m.ex * k.ey - m.ey * k.ex;
+            if (Math.abs(cross) < 0.0001) {
+                out.push({ x: k.x, y: k.y });
+                continue;
+            }
+            var t = ((k.x - m.x) * k.ey - (k.y - m.y) * k.ex) / cross;
+            out.push({ x: m.x + t * m.ex, y: m.y + t * m.ey });
+        }
+        return out;
+    };
+
+    /* How far the line stops before the pin under a marker (spec section 7.4). */
+    collection.markerTrim = function (kind, size, strokeWidth) {
+        var s = Math.max(0, collection.num(size, 10));
+        var w = Math.max(0, collection.num(strokeWidth, 2));
+        if (collection.CLOSED_MARKERS[kind]) return Math.max(0, collection.CLOSED_MARKERS[kind] * s - 1);
+        /* The butt end of the line would show beside the mitred tip of an open arrow. */
+        if (kind === "open") return Math.min(w, s / 2);
+        return 0;
+    };
+
+    /*
+     * The drawing of one end marker (table of spec section 7.4). `tip` is the pin and `dir` the
+     * unit vector that points at it along the line. Returns three path strings, one per paint:
+     * `fill` is filled with the line colour, `hollow` is filled with markerFillColor and stroked,
+     * `stroke` is stroked only. `length` and `width` are the outer extent along and across the line.
+     * An unknown kind draws nothing.
+     */
+    collection.markerSpec = function (kind, tip, dir, size, strokeWidth) {
+        var f = collection.fmt;
+        var s = Math.max(0, collection.num(size, 10));
+        var w = Math.max(0, collection.num(strokeWidth, 2));
+        var spec = { kind: kind, fill: "", hollow: "", stroke: "", length: 0, width: 0, trim: collection.markerTrim(kind, s, w) };
+        if (s <= 0) return spec;
+
+        /* u runs back from the pin along the line, v across it. */
+        function at(u, v) {
+            return { x: tip.x - dir.x * u - dir.y * v, y: tip.y - dir.y * u + dir.x * v };
+        }
+        function polygon(points) {
+            return "M " + points.map(function (p) { return f(p.x) + " " + f(p.y); }).join(" L ") + " Z";
+        }
+        function segment(a, b) {
+            return "M " + f(a.x) + " " + f(a.y) + " L " + f(b.x) + " " + f(b.y);
+        }
+        function circle(u, r) {
+            var c = at(u, 0);
+            var arc = " A " + f(r) + " " + f(r) + " 0 1 0 ";
+            return "M " + f(c.x - r) + " " + f(c.y) + arc + f(c.x + r) + " " + f(c.y) + arc + f(c.x - r) + " " + f(c.y) + " Z";
+        }
+        function ring(u) {
+            return circle(u, Math.max(0.4 * s - w / 2, 0.08 * s));
+        }
+        function bar(u) {
+            return segment(at(u, -0.4 * s), at(u, 0.4 * s));
+        }
+        function foot() {
+            var root = at(s, 0);
+            return [segment(root, at(0, 0)), segment(root, at(0, -0.5 * s)), segment(root, at(0, 0.5 * s))].join(" ");
+        }
+        function extent(length, width) {
+            spec.length = length;
+            spec.width = width;
+        }
+
+        /*
+         * Outlined markers are larger than the filled arrow: at the default size of 10 with a
+         * 2 px stroke, an outline of the arrow's own size closes up and reads as filled.
+         */
+        var chevron = [at(0, 0), at(1.2 * s, 0.6 * s), at(1.2 * s, -0.6 * s)];
+        var triangle = [at(0, 0), at(1.4 * s, 0.6 * s), at(1.4 * s, -0.6 * s)];
+        var diamond = [at(0, 0), at(0.9 * s, 0.5 * s), at(1.8 * s, 0), at(0.9 * s, -0.5 * s)];
+        switch (kind) {
+            case "arrow":
+                spec.fill = polygon([at(0, 0), at(s, 0.4 * s), at(s, -0.4 * s)]);
+                extent(s, 0.8 * s);
+                break;
+            case "open":
+                var legs = collection.insetPolygon(chevron, w / 2);
+                spec.stroke = "M " + [legs[1], legs[0], legs[2]].map(function (p) { return f(p.x) + " " + f(p.y); }).join(" L ");
+                extent(1.2 * s, 1.2 * s);
+                break;
+            case "triangle":
+                spec.hollow = polygon(collection.insetPolygon(triangle, w / 2));
+                extent(1.4 * s, 1.2 * s);
+                break;
+            case "diamond":
+                spec.fill = polygon(diamond);
+                extent(1.8 * s, s);
+                break;
+            case "diamond_open":
+                spec.hollow = polygon(collection.insetPolygon(diamond, w / 2));
+                extent(1.8 * s, s);
+                break;
+            case "dot":
+                spec.fill = circle(0.4 * s, 0.4 * s);
+                extent(0.8 * s, 0.8 * s);
+                break;
+            case "circle":
+                spec.hollow = ring(0.4 * s);
+                extent(0.8 * s, 0.8 * s);
+                break;
+            case "bar":
+                spec.stroke = bar(0.5 * s);
+                extent(0.5 * s + w / 2, 0.8 * s);
+                break;
+            case "only_one":
+                spec.stroke = bar(0.5 * s) + " " + bar(0.9 * s);
+                extent(0.9 * s + w / 2, 0.8 * s);
+                break;
+            case "many":
+                spec.stroke = foot();
+                extent(s, s);
+                break;
+            case "one_or_many":
+                spec.stroke = foot() + " " + bar(1.3 * s);
+                extent(1.3 * s + w / 2, s);
+                break;
+            case "zero_or_many":
+                spec.stroke = foot();
+                spec.hollow = ring(1.4 * s);
+                extent(1.8 * s, s);
+                break;
+            case "zero_or_one":
+                spec.stroke = bar(0.5 * s);
+                spec.hollow = ring(1.2 * s);
+                extent(1.6 * s, 0.8 * s);
+                break;
+            case "cross":
+                spec.stroke = segment(at(0.35 * s, -0.35 * s), at(1.05 * s, 0.35 * s)) + " " + segment(at(0.35 * s, 0.35 * s), at(1.05 * s, -0.35 * s));
+                extent(1.05 * s, 0.7 * s);
+                break;
+        }
+        return spec;
+    };
+
+    /* The point at `fraction` (0 to 1) of the length of a polyline. */
+    collection.pointAlong = function (points, fraction) {
+        var total = 0, lengths = [], i;
+        for (i = 1; i < points.length; i++) {
+            var l = Math.sqrt(Math.pow(points[i].x - points[i - 1].x, 2) + Math.pow(points[i].y - points[i - 1].y, 2));
+            lengths.push(l);
+            total += l;
+        }
+        var remaining = total * Math.max(0, Math.min(1, fraction));
+        for (i = 0; i < lengths.length; i++) {
+            if (remaining <= lengths[i] || i === lengths.length - 1) {
+                var t = lengths[i] > 0 ? Math.min(1, remaining / lengths[i]) : 0;
+                return {
+                    x: points[i].x + (points[i + 1].x - points[i].x) * t,
+                    y: points[i].y + (points[i + 1].y - points[i].y) * t
+                };
+            }
+            remaining -= lengths[i];
+        }
+        return { x: points[0].x, y: points[0].y };
+    };
+
+    /*
+     * Where startLabel and endLabel sit (spec section 7.5): beside the end of the line, clear of
+     * the marker. `into` is the unit vector from the pin into the route, `outward` the side
+     * direction of that end and `toward` a vector to where the route goes next (the segment after
+     * the first corner, or the other pin of a curve).
+     *
+     * The label goes on one side of the line, along the normal `n`:
+     *   1. on a slanted line, the side that faces away from the node;
+     *   2. otherwise the side the route does not turn to, so the label is not caught in a corner;
+     *   3. otherwise above a line that runs sideways and to the right of one that runs up or down.
+     *
+     * Returns the anchor point with the alignment (h, v as in Alignment) of the text box corner
+     * or edge that lies on it. The corner is chosen so the whole box is on the `n` side of the
+     * line, whatever its angle, and along the line the text runs away from the pin, so a long
+     * label covers neither the line nor the node.
+     */
+    collection.END_LABEL_ALONG = 6;
+    collection.END_LABEL_CLEARANCE = 3;
+
+    collection.endLabelAnchor = function (pin, into, size, outward, toward) {
+        var e = 0.01;
+        var nx = into.y, ny = -into.x;
+        if (ny > e || (Math.abs(ny) <= e && nx < 0)) {
+            nx = -nx;
+            ny = -ny;
+        }
+        var facing = outward ? nx * outward.x + ny * outward.y : 0;
+        var turning = toward ? nx * toward.x + ny * toward.y : 0;
+        if (Math.abs(facing) > e ? facing < 0 : turning > e) {
+            nx = -nx;
+            ny = -ny;
+        }
+        var off = Math.max(0, collection.num(size, 10)) / 2 + collection.END_LABEL_CLEARANCE;
+        function align(normal, along) {
+            var lead = Math.abs(normal) > e ? normal : along;
+            return lead > e ? 0 : (lead < -e ? 2 : 1);
+        }
+        return {
+            x: pin.x + into.x * collection.END_LABEL_ALONG + nx * off,
+            y: pin.y + into.y * collection.END_LABEL_ALONG + ny * off,
+            h: align(nx, into.x),
+            v: align(ny, into.y)
+        };
+    };
+
+    /*
+     * The one routing function (spec section 7.3). `start` and `end` are the pins in shape
+     * coordinates, with the engine's connection data on `meta` when attached. Options:
+     * routing, startSide, endSide, bendAt (0 to 100), labelAt (0 to 100), elbowRadius, markerSize,
+     * strokeWidth, startMarker, endMarker. Every option has a fallback, so the result never holds NaN.
+     *
+     * Returns the corner points (untrimmed), the resolved sides, the unit vectors that point at
+     * each pin along the line (the marker directions), the line path with its ends shortened under
+     * closed markers, the marker of each end (markerSpec) and the three marker paths of both ends
+     * together, the point of the middle label and the anchors of the two end labels.
+     */
+    collection.route = function (start, end, options) {
+        var o = options || {};
+        var S = { x: collection.num(start && start.x, 0), y: collection.num(start && start.y, 0), meta: start ? start.meta : null };
+        var E = { x: collection.num(end && end.x, 0), y: collection.num(end && end.y, 0), meta: end ? end.meta : null };
+        var routing = o.routing === "straight" || o.routing === "curved" ? o.routing : "orthogonal";
+        var size = Math.max(0, collection.num(o.markerSize, 10));
+        var stub = size + 10;
+        var bend = Math.max(0, Math.min(100, collection.num(o.bendAt, 50))) / 100;
+        var radius = Math.max(0, collection.num(o.elbowRadius, 0));
+        var labelAt = Math.max(0, Math.min(100, collection.num(o.labelAt, 50))) / 100;
+        var strokeWidth = Math.max(0, collection.num(o.strokeWidth, 2));
+        var sides = collection.resolveSides(S, E, o.startSide, o.endSide);
+        var dS = collection.SIDES[sides.start];
+        var dE = collection.SIDES[sides.end];
+        var trimStart = collection.markerTrim(o.startMarker, size, strokeWidth);
+        var trimEnd = collection.markerTrim(o.endMarker, size, strokeWidth);
+        var f = collection.fmt;
+        var P = function (p) { return { x: p.x, y: p.y }; };
+        var result = { routing: routing, startSide: sides.start, endSide: sides.end };
+        var startToward = null, endToward = null;
+
+        if (routing === "curved") {
+            var dist = Math.sqrt((E.x - S.x) * (E.x - S.x) + (E.y - S.y) * (E.y - S.y));
+            var k = Math.max(2 * stub, 0.4 * dist);
+            var c1 = { x: S.x + k * dS.x, y: S.y + k * dS.y };
+            var c2 = { x: E.x + k * dE.x, y: E.y + k * dE.y };
+            var s1 = { x: S.x + trimStart * dS.x, y: S.y + trimStart * dS.y };
+            var e1 = { x: E.x + trimEnd * dE.x, y: E.y + trimEnd * dE.y };
+            result.points = [P(S), c1, c2, P(E)];
+            result.startDir = { x: -dS.x, y: -dS.y };
+            result.endDir = { x: -dE.x, y: -dE.y };
+            result.path = "M " + f(s1.x) + " " + f(s1.y) + " C " + f(c1.x) + " " + f(c1.y) + " " + f(c2.x) + " " + f(c2.y) + " " + f(e1.x) + " " + f(e1.y);
+            startToward = { x: E.x - S.x, y: E.y - S.y };
+            endToward = { x: S.x - E.x, y: S.y - E.y };
+            var t = labelAt, u = 1 - labelAt;
+            result.labelPoint = {
+                x: u * u * u * S.x + 3 * u * u * t * c1.x + 3 * u * t * t * c2.x + t * t * t * E.x,
+                y: u * u * u * S.y + 3 * u * u * t * c1.y + 3 * u * t * t * c2.y + t * t * t * E.y
+            };
+        } else {
+            var raw = routing === "straight" ? [S, E] : collection.orthogonalPoints(S, E, sides.start, sides.end, stub, bend);
+            var points = collection.simplifyPoints(raw);
+            if (points.length < 2) points = [P(S), P(E)];
+            var n = points.length;
+            result.points = points.map(P);
+            result.startDir = collection.unit(points[1], points[0], { x: -dS.x, y: -dS.y });
+            result.endDir = collection.unit(points[n - 2], points[n - 1], { x: -dE.x, y: -dE.y });
+
+            var drawn = points.map(P);
+            var firstLength = Math.sqrt(Math.pow(points[1].x - points[0].x, 2) + Math.pow(points[1].y - points[0].y, 2));
+            var lastLength = Math.sqrt(Math.pow(points[n - 1].x - points[n - 2].x, 2) + Math.pow(points[n - 1].y - points[n - 2].y, 2));
+            if (n === 2) {
+                var both = trimStart + trimEnd;
+                var scale = both > firstLength && both > 0 ? firstLength / both : 1;
+                trimStart *= scale;
+                trimEnd *= scale;
+            } else {
+                trimStart = Math.min(trimStart, firstLength);
+                trimEnd = Math.min(trimEnd, lastLength);
+            }
+            drawn[0] = { x: points[0].x - result.startDir.x * trimStart, y: points[0].y - result.startDir.y * trimStart };
+            drawn[n - 1] = { x: points[n - 1].x - result.endDir.x * trimEnd, y: points[n - 1].y - result.endDir.y * trimEnd };
+            result.path = collection.roundedPolyline(drawn, routing === "straight" ? 0 : radius);
+
+            result.labelPoint = collection.pointAlong(points, labelAt);
+            if (n > 2) {
+                startToward = { x: points[2].x - points[1].x, y: points[2].y - points[1].y };
+                endToward = { x: points[n - 3].x - points[n - 2].x, y: points[n - 3].y - points[n - 2].y };
+            }
+        }
+
+        result.startMarker = collection.markerSpec(o.startMarker, S, result.startDir, size, strokeWidth);
+        result.endMarker = collection.markerSpec(o.endMarker, E, result.endDir, size, strokeWidth);
+        ["fill", "hollow", "stroke"].forEach(function (paint) {
+            var both = [result.startMarker[paint], result.endMarker[paint]].filter(function (d) { return d; });
+            result[paint + "MarkerPath"] = both.join(" ");
+        });
+        result.startLabel = collection.endLabelAnchor(S, { x: -result.startDir.x, y: -result.startDir.y }, size, dS, startToward);
+        result.endLabel = collection.endLabelAnchor(E, { x: -result.endDir.x, y: -result.endDir.y }, size, dE, endToward);
+        return result;
+    };
+
+    /*
+     * Adapter for the connector's behaviours: takes the property objects, so each behaviour names
+     * every property its drawing depends on and Pencil re-runs it when one of them changes.
+     */
+    collection.connectorRoute = function (startPin, endPin, routing, startSide, endSide, bendAt, elbowRadius, markerSize, startMarker, endMarker, strokeStyle, labelAt) {
+        function value(p) { return p ? p.value : undefined; }
+        function pin(p) {
+            var m = (p && p.meta) || {};
+            return [p ? p.x : "", p ? p.y : "", m.connectedShapeId || "", m.viax, m.viay].join(",");
+        }
+        var options = {
+            routing: value(routing),
+            startSide: value(startSide),
+            endSide: value(endSide),
+            bendAt: value(bendAt),
+            labelAt: value(labelAt),
+            elbowRadius: value(elbowRadius),
+            markerSize: value(markerSize),
+            strokeWidth: strokeStyle ? strokeStyle.w : undefined,
+            startMarker: value(startMarker),
+            endMarker: value(endMarker)
+        };
+        /*
+         * One change of a pin re-runs every behaviour of the connector, and each of them asks for
+         * the same route (17 calls per pin move). The last route is kept and reused while the
+         * inputs are the same. Callers only read the result.
+         */
+        var key = pin(startPin) + ";" + pin(endPin) + ";" + Object.keys(options).map(function (name) { return options[name]; }).join(";");
+        var cached = collection.lastRoute;
+        if (cached && cached.key === key) return cached.route;
+        var route = collection.route(startPin, endPin, options);
+        collection.lastRoute = { key: key, route: route };
+        return route;
+    };
+
+    /* A box of the given size centred on the label point of a route. */
+    collection.labelBound = function (route, w, h) {
+        return new Bound(Math.round(route.labelPoint.x - w / 2), Math.round(route.labelPoint.y - h / 2), w, h);
+    };
+
+    /*
+     * The box of an end label (`end` is "start" or "end"): its aligned corner or edge lies on the
+     * anchor. A 0 x 0 box places the text itself; a larger one is the edit bound.
+     */
+    collection.endLabelBound = function (route, end, w, h) {
+        var a = end === "start" ? route.startLabel : route.endLabel;
+        return new Bound(Math.round(a.x - w * a.h / 2), Math.round(a.y - h * a.v / 2), w, h);
+    };
+
+    collection.endLabelAlign = function (route, end) {
+        var a = end === "start" ? route.startLabel : route.endLabel;
+        return new Alignment(a.h, a.v);
+    };
+    ]]>
+  </Script>
+
+  <!--
+    node (spec section 6.1). One shape for the 12 forms: `form` selects the geometry and
+    `formSize` is the form's one parameter. Folds, caps, the tab and the 3D faces are lines of the
+    same path, so every form has one fill.
+
+    The three texts are one block (spec section 4). Each names every property of the block in its
+    bound, so a change to one part moves the other two.
+  -->
+  <Shape id="node" displayName="Node" icon="icons/node.png">
+    <Properties>
+      <PropertyGroup name="Style">
+        <Property name="fillColor" displayName="Fill Color" type="Color"><E>collection.token("nodeFill")</E></Property>
+        <Property name="strokeColor" displayName="Line Color" type="Color"><E>collection.token("nodeStroke")</E></Property>
+        <Property name="strokeStyle" displayName="Line Style" type="StrokeStyle"><E>collection.strokeOf()</E></Property>
+        <Property name="textColor" displayName="Text Color" type="Color"><E>collection.token("ink")</E></Property>
+        <Property name="tagColor" displayName="Tag Color" type="Color"><E>collection.token("muted")</E></Property>
+        <Property name="descriptionColor" displayName="Description Color" type="Color"><E>collection.token("muted")</E></Property>
+      </PropertyGroup>
+      <PropertyGroup name="Content">
+        <Property name="label" displayName="Label" type="PlainText"
+                  p:editInfo="({targetName: 'labelText', bound: collection.textEditBound(collection.nodeTextBlock($label, $tag, $description, $textFont, $tagFont, $descriptionFont, $tagPosition, $textAlign, $form, $box, $formSize, $paddingX, $paddingY, $gap), 'label', $textFont), font: $textFont, align: new Alignment($textAlign.h, 0), multi: true})">Node</Property>
+        <Property name="tag" displayName="Tag" type="PlainText"
+                  p:editInfo="({targetName: 'tagText', bound: collection.textEditBound(collection.nodeTextBlock($label, $tag, $description, $textFont, $tagFont, $descriptionFont, $tagPosition, $textAlign, $form, $box, $formSize, $paddingX, $paddingY, $gap), 'tag', $tagFont), font: $tagFont, align: new Alignment($textAlign.h, 0), multi: true})"></Property>
+        <Property name="description" displayName="Description" type="PlainText"
+                  p:editInfo="({targetName: 'descriptionText', bound: collection.textEditBound(collection.nodeTextBlock($label, $tag, $description, $textFont, $tagFont, $descriptionFont, $tagPosition, $textAlign, $form, $box, $formSize, $paddingX, $paddingY, $gap), 'description', $descriptionFont), font: $descriptionFont, align: new Alignment($textAlign.h, 0), multi: true})"></Property>
+        <Property name="textFont" displayName="Font" type="Font"><E>collection.font("text")</E></Property>
+        <Property name="tagFont" displayName="Tag Font" type="Font"><E>collection.font("tag")</E></Property>
+        <Property name="descriptionFont" displayName="Description Font" type="Font"><E>collection.font("description")</E></Property>
+        <Property name="textAlign" displayName="Text Alignment" type="Alignment">1,1</Property>
+      </PropertyGroup>
+      <PropertyGroup name="Layout">
+        <Property name="box" displayName="Bounding Box" type="Dimension"><E>new Dimension(collection.gridPx(160), collection.gridPx(60))</E></Property>
+        <Property name="form" displayName="Form" type="Enum"
+                  p:enumValues="['rectangle|Rectangle', 'ellipse|Ellipse', 'diamond|Diamond', 'parallelogram|Parallelogram', 'hexagon|Hexagon', 'cylinder|Cylinder', 'document|Document', 'note|Note', 'cloud|Cloud', 'person|Person', 'package|Package', 'box3d|3D Box']">rectangle</Property>
+        <Property name="radius" displayName="Corner Radius" type="Handle"
+                  p:lockY="true" p:noScale="true" p:minX="0" p:maxX="Math.min($box.w, $box.h) / 2"
+                  p:disabled="$form.value !== 'rectangle'"><E>collection.radiusHandle()</E></Property>
+        <Property name="tagPosition" displayName="Tag Position" type="Enum"
+                  p:enumValues="['below|Below the Label', 'above|Above the Label']">below</Property>
+      </PropertyGroup>
+      <PropertyGroup name="Metrics">
+        <Property name="formSize" displayName="Form Size" type="Num" p:min="0"><E>new Num(collection.gridPx(20))</E></Property>
+        <Property name="paddingX" displayName="Horizontal Padding" type="Num" p:min="0">12</Property>
+        <Property name="paddingY" displayName="Vertical Padding" type="Num" p:min="0">8</Property>
+        <Property name="gap" displayName="Text Gap" type="Num" p:min="0">4</Property>
+      </PropertyGroup>
+    </Properties>
+    <Behaviors>
+      <For ref="body">
+        <Fill>$fillColor</Fill>
+        <StrokeColor>$strokeColor</StrokeColor>
+        <StrokeStyle>$strokeStyle</StrokeStyle>
+        <Attr>
+          <Arg>"stroke-linejoin"</Arg>
+          <Arg>collection.nodeLineJoin($form.value)</Arg>
+        </Attr>
+        <D>collection.nodePath($form.value, $box.w, $box.h, $radius.x, $formSize.value, $strokeStyle.w)</D>
+      </For>
+      <For ref="labelText">
+        <Font>$textFont</Font>
+        <Fill>$textColor</Fill>
+        <PlainTextContent>
+          <Arg>$label</Arg>
+          <Arg>collection.nodeTextBlock($label, $tag, $description, $textFont, $tagFont, $descriptionFont, $tagPosition, $textAlign, $form, $box, $formSize, $paddingX, $paddingY, $gap).label</Arg>
+          <Arg>new Alignment($textAlign.h, 0)</Arg>
+        </PlainTextContent>
+      </For>
+      <For ref="tagText">
+        <Font>$tagFont</Font>
+        <Fill>$tagColor</Fill>
+        <PlainTextContent>
+          <Arg>$tag</Arg>
+          <Arg>collection.nodeTextBlock($label, $tag, $description, $textFont, $tagFont, $descriptionFont, $tagPosition, $textAlign, $form, $box, $formSize, $paddingX, $paddingY, $gap).tag</Arg>
+          <Arg>new Alignment($textAlign.h, 0)</Arg>
+        </PlainTextContent>
+      </For>
+      <For ref="descriptionText">
+        <Font>$descriptionFont</Font>
+        <Fill>$descriptionColor</Fill>
+        <PlainTextContent>
+          <Arg>$description</Arg>
+          <Arg>collection.nodeTextBlock($label, $tag, $description, $textFont, $tagFont, $descriptionFont, $tagPosition, $textAlign, $form, $box, $formSize, $paddingX, $paddingY, $gap).description</Arg>
+          <Arg>new Alignment($textAlign.h, 0)</Arg>
+        </PlainTextContent>
+      </For>
+    </Behaviors>
+    <Actions>
+      <Action id="getConnectorOutlets" displayName="Get Connector Outlets">
+        <Impl><![CDATA[
+          var box = this.getProperty("box");
+          return this.def.collection.nodeOutlets(this.getProperty("form").value, box.w, box.h, this.getProperty("formSize").value);
+        ]]></Impl>
+      </Action>
+      <Action id="fitToText" displayName="Fit to Text">
+        <Impl><![CDATA[
+          this.def.collection.fitNodeToText(this);
+        ]]></Impl>
+      </Action>
+      <Action id="colorNeutral" displayName="Color: Neutral">
+        <Impl><![CDATA[ this.def.collection.applyNodeColors(this, "neutral"); ]]></Impl>
+      </Action>
+      <Action id="colorAccent" displayName="Color: Accent">
+        <Impl><![CDATA[ this.def.collection.applyNodeColors(this, "accent"); ]]></Impl>
+      </Action>
+      <Action id="colorAccentSolid" displayName="Color: Accent Solid">
+        <Impl><![CDATA[ this.def.collection.applyNodeColors(this, "accent_solid"); ]]></Impl>
+      </Action>
+      <Action id="colorPlaceholder" displayName="Color: Placeholder">
+        <Impl><![CDATA[ this.def.collection.applyNodeColors(this, "placeholder"); ]]></Impl>
+      </Action>
+      <Action id="colorGray" displayName="Color: Gray">
+        <Impl><![CDATA[ this.def.collection.applyNodeColors(this, "gray"); ]]></Impl>
+      </Action>
+      <Action id="colorBlue" displayName="Color: Blue">
+        <Impl><![CDATA[ this.def.collection.applyNodeColors(this, "blue"); ]]></Impl>
+      </Action>
+      <Action id="colorTeal" displayName="Color: Teal">
+        <Impl><![CDATA[ this.def.collection.applyNodeColors(this, "teal"); ]]></Impl>
+      </Action>
+      <Action id="colorGreen" displayName="Color: Green">
+        <Impl><![CDATA[ this.def.collection.applyNodeColors(this, "green"); ]]></Impl>
+      </Action>
+      <Action id="colorYellow" displayName="Color: Yellow">
+        <Impl><![CDATA[ this.def.collection.applyNodeColors(this, "yellow"); ]]></Impl>
+      </Action>
+      <Action id="colorOrange" displayName="Color: Orange">
+        <Impl><![CDATA[ this.def.collection.applyNodeColors(this, "orange"); ]]></Impl>
+      </Action>
+      <Action id="colorRed" displayName="Color: Red">
+        <Impl><![CDATA[ this.def.collection.applyNodeColors(this, "red"); ]]></Impl>
+      </Action>
+      <Action id="colorPink" displayName="Color: Pink">
+        <Impl><![CDATA[ this.def.collection.applyNodeColors(this, "pink"); ]]></Impl>
+      </Action>
+    </Actions>
+    <p:Content xmlns:p="http://www.evolus.vn/Namespace/Pencil" xmlns="http://www.w3.org/2000/svg">
+      <!--
+        Polygon forms are mitred on an outline that is already inset by half the stroke, so a
+        miter never leaves the box. SVG's default limit of 4 would cut the tip of a narrow diamond
+        off before the outlet that sits on it.
+      -->
+      <path id="body" stroke-miterlimit="100" />
+      <text id="labelText" />
+      <text id="tagText" />
+      <text id="descriptionText" />
+    </p:Content>
+  </Shape>
+
+  <!--
+    container (spec section 6.2). `header` selects one of four kinds: a band on top, a band on the
+    left with the title turned by -90 degrees, a plain label, or a tab that is as wide as its
+    title. Every part asks collection.containerParts with the same eight properties.
+
+    The title sits in a group that carries the rotation, because BoxFit writes its own transform
+    on the text. At headerSize 0 there is no header and the title is hidden. The fill is drawn
+    even when it is transparent, so a boundary can be picked by a click inside it.
+  -->
+  <Shape id="container" displayName="Container" icon="icons/container.png">
+    <Properties>
+      <PropertyGroup name="Style">
+        <Property name="fillColor" displayName="Fill Color" type="Color"><E>collection.token("wash")</E></Property>
+        <Property name="strokeColor" displayName="Line Color" type="Color"><E>collection.token("muted")</E></Property>
+        <Property name="strokeStyle" displayName="Line Style" type="StrokeStyle"><E>collection.strokeOf(1)</E></Property>
+        <Property name="headerFillColor" displayName="Header Color" type="Color"><E>collection.token("band")</E></Property>
+        <Property name="textColor" displayName="Text Color" type="Color"><E>collection.token("ink")</E></Property>
+      </PropertyGroup>
+      <PropertyGroup name="Content">
+        <Property name="title" displayName="Title" type="PlainText"
+                  p:editInfo="({targetName: 'titleText', bound: collection.containerEditBound(collection.containerParts($header, $box, $radius, $headerSize, $strokeStyle, $title, $textFont, $paddingX), $box, $textFont), font: $textFont, align: $header.value === 'left' ? new Alignment(0, 1) : $textAlign})">Group</Property>
+        <Property name="textFont" displayName="Font" type="Font"><E>collection.font("text", "600")</E></Property>
+        <Property name="textAlign" displayName="Title Alignment" type="Alignment">0,1</Property>
+      </PropertyGroup>
+      <PropertyGroup name="Layout">
+        <Property name="box" displayName="Bounding Box" type="Dimension"><E>new Dimension(collection.gridPx(400), collection.gridPx(300))</E></Property>
+        <Property name="header" displayName="Header" type="Enum"
+                  p:enumValues="['top|Band on Top', 'left|Band on the Left', 'label|Label', 'tab|Tab']">label</Property>
+        <Property name="radius" displayName="Corner Radius" type="Handle"
+                  p:lockY="true" p:noScale="true" p:minX="0" p:maxX="Math.min($box.w, $box.h) / 2"><E>collection.radiusHandle()</E></Property>
+      </PropertyGroup>
+      <PropertyGroup name="Metrics">
+        <Property name="headerSize" displayName="Header Size" type="Num" p:min="0"><E>new Num(collection.gridPx(40))</E></Property>
+        <Property name="paddingX" displayName="Horizontal Padding" type="Num" p:min="0">12</Property>
+      </PropertyGroup>
+    </Properties>
+    <Behaviors>
+      <For ref="fill">
+        <Fill>$fillColor</Fill>
+        <D>collection.containerParts($header, $box, $radius, $headerSize, $strokeStyle, $title, $textFont, $paddingX).fill</D>
+      </For>
+      <For ref="band">
+        <Fill>$headerFillColor</Fill>
+        <D>collection.containerParts($header, $box, $radius, $headerSize, $strokeStyle, $title, $textFont, $paddingX).band</D>
+      </For>
+      <For ref="edge">
+        <StrokeColor>$strokeColor</StrokeColor>
+        <StrokeStyle>$strokeStyle</StrokeStyle>
+        <D>collection.containerParts($header, $box, $radius, $headerSize, $strokeStyle, $title, $textFont, $paddingX).edge</D>
+      </For>
+      <For ref="titleGroup">
+        <Transform>collection.containerParts($header, $box, $radius, $headerSize, $strokeStyle, $title, $textFont, $paddingX).transform</Transform>
+      </For>
+      <For ref="titleText">
+        <Visibility>$headerSize.value > 0</Visibility>
+        <Font>$textFont</Font>
+        <Fill>$textColor</Fill>
+        <TextContent>$title</TextContent>
+        <BoxFit>
+          <Arg>collection.containerTitleBound(collection.containerParts($header, $box, $radius, $headerSize, $strokeStyle, $title, $textFont, $paddingX))</Arg>
+          <Arg>$textAlign</Arg>
+        </BoxFit>
+      </For>
+    </Behaviors>
+    <Actions>
+      <Action id="getConnectorOutlets" displayName="Get Connector Outlets">
+        <Impl><![CDATA[
+          var box = this.getProperty("box");
+          return this.def.collection.containerOutlets(box.w, box.h);
+        ]]></Impl>
+      </Action>
+      <Action id="colorNeutral" displayName="Color: Neutral">
+        <Impl><![CDATA[ this.def.collection.applyContainerColors(this, "neutral"); ]]></Impl>
+      </Action>
+      <Action id="colorAccent" displayName="Color: Accent">
+        <Impl><![CDATA[ this.def.collection.applyContainerColors(this, "accent"); ]]></Impl>
+      </Action>
+      <Action id="colorGray" displayName="Color: Gray">
+        <Impl><![CDATA[ this.def.collection.applyContainerColors(this, "gray"); ]]></Impl>
+      </Action>
+      <Action id="colorBlue" displayName="Color: Blue">
+        <Impl><![CDATA[ this.def.collection.applyContainerColors(this, "blue"); ]]></Impl>
+      </Action>
+      <Action id="colorTeal" displayName="Color: Teal">
+        <Impl><![CDATA[ this.def.collection.applyContainerColors(this, "teal"); ]]></Impl>
+      </Action>
+      <Action id="colorGreen" displayName="Color: Green">
+        <Impl><![CDATA[ this.def.collection.applyContainerColors(this, "green"); ]]></Impl>
+      </Action>
+      <Action id="colorYellow" displayName="Color: Yellow">
+        <Impl><![CDATA[ this.def.collection.applyContainerColors(this, "yellow"); ]]></Impl>
+      </Action>
+      <Action id="colorOrange" displayName="Color: Orange">
+        <Impl><![CDATA[ this.def.collection.applyContainerColors(this, "orange"); ]]></Impl>
+      </Action>
+      <Action id="colorRed" displayName="Color: Red">
+        <Impl><![CDATA[ this.def.collection.applyContainerColors(this, "red"); ]]></Impl>
+      </Action>
+      <Action id="colorPink" displayName="Color: Pink">
+        <Impl><![CDATA[ this.def.collection.applyContainerColors(this, "pink"); ]]></Impl>
+      </Action>
+    </Actions>
+    <p:Content xmlns:p="http://www.evolus.vn/Namespace/Pencil" xmlns="http://www.w3.org/2000/svg">
+      <path id="fill" stroke="none" />
+      <path id="band" stroke="none" />
+      <path id="edge" fill="none" />
+      <g id="titleGroup">
+        <text id="titleText" />
+      </g>
+    </p:Content>
+  </Shape>
+
+  <!--
+    connector (spec sections 6.3 and 7). It has no box: the shape origin is its position and both
+    pins are relative to it.
+
+    "hit" is an unpainted wide stroke on the same route, so the line can be picked without
+    aiming at a 2 px stroke. The markers of both ends share three paths, one per paint (hollow,
+    filled, stroked), and are always drawn with a solid stroke.
+  -->
+  <Shape id="connector" displayName="Connector" icon="icons/connector.png">
+    <Properties>
+      <PropertyGroup name="Style">
+        <Property name="strokeColor" displayName="Line Color" type="Color"><E>collection.token("ink")</E></Property>
+        <Property name="strokeStyle" displayName="Line Style" type="StrokeStyle"><E>collection.strokeOf()</E></Property>
+        <Property name="markerFillColor" displayName="Hollow Marker Fill" type="Color"><E>collection.token("surface")</E></Property>
+        <Property name="textColor" displayName="Label Color" type="Color"><E>collection.token("ink")</E></Property>
+        <Property name="labelFillColor" displayName="Label Background" type="Color"><E>collection.token("surface")</E></Property>
+      </PropertyGroup>
+      <PropertyGroup name="Content">
+        <Property name="label" displayName="Label" type="PlainText"
+                  p:editInfo="({targetName: 'labelText', bound: collection.labelBound(collection.connectorRoute($startPin, $endPin, $routing, $startSide, $endSide, $bendAt, $elbowRadius, $markerSize, $startMarker, $endMarker, $strokeStyle, $labelAt), 160, 24), font: $textFont, align: new Alignment(1, 1)})"></Property>
+        <Property name="startLabel" displayName="Start Label" type="PlainText"
+                  p:editInfo="({targetName: 'startLabelText', bound: collection.endLabelBound(collection.connectorRoute($startPin, $endPin, $routing, $startSide, $endSide, $bendAt, $elbowRadius, $markerSize, $startMarker, $endMarker, $strokeStyle, $labelAt), 'start', 120, 24), font: $textFont, align: collection.endLabelAlign(collection.connectorRoute($startPin, $endPin, $routing, $startSide, $endSide, $bendAt, $elbowRadius, $markerSize, $startMarker, $endMarker, $strokeStyle, $labelAt), 'start')})"></Property>
+        <Property name="endLabel" displayName="End Label" type="PlainText"
+                  p:editInfo="({targetName: 'endLabelText', bound: collection.endLabelBound(collection.connectorRoute($startPin, $endPin, $routing, $startSide, $endSide, $bendAt, $elbowRadius, $markerSize, $startMarker, $endMarker, $strokeStyle, $labelAt), 'end', 120, 24), font: $textFont, align: collection.endLabelAlign(collection.connectorRoute($startPin, $endPin, $routing, $startSide, $endSide, $bendAt, $elbowRadius, $markerSize, $startMarker, $endMarker, $strokeStyle, $labelAt), 'end')})"></Property>
+        <Property name="textFont" displayName="Label Font" type="Font"><E>collection.font("connector")</E></Property>
+      </PropertyGroup>
+      <PropertyGroup name="Layout">
+        <Property name="startPin" displayName="Start" type="Handle" p:connectTo="Bounding" p:noScale="true">0,0</Property>
+        <Property name="endPin" displayName="End" type="Handle" p:connectTo="Bounding" p:noScale="true">160,0</Property>
+        <Property name="routing" displayName="Routing" type="Enum"
+                  p:enumValues="['orthogonal|Orthogonal', 'straight|Straight', 'curved|Curved']">orthogonal</Property>
+        <Property name="startSide" displayName="Start Side" type="Enum"
+                  p:enumValues="['auto|Auto', 'top|Top', 'right|Right', 'bottom|Bottom', 'left|Left']">auto</Property>
+        <Property name="endSide" displayName="End Side" type="Enum"
+                  p:enumValues="['auto|Auto', 'top|Top', 'right|Right', 'bottom|Bottom', 'left|Left']">auto</Property>
+        <Property name="startMarker" displayName="Start Marker" type="Enum"
+                  p:enumValues="['none|None', 'arrow|Arrow (filled)', 'open|Open Arrow', 'triangle|Triangle (hollow)', 'diamond|Diamond (filled)', 'diamond_open|Diamond (hollow)', 'dot|Dot (filled)', 'circle|Circle (hollow)', 'bar|Bar (one)', 'only_one|Two Bars (exactly one)', 'many|Crow Foot (many)', 'one_or_many|One or Many', 'zero_or_many|Zero or Many', 'zero_or_one|Zero or One', 'cross|Cross']">none</Property>
+        <Property name="endMarker" displayName="End Marker" type="Enum"
+                  p:enumValues="['none|None', 'arrow|Arrow (filled)', 'open|Open Arrow', 'triangle|Triangle (hollow)', 'diamond|Diamond (filled)', 'diamond_open|Diamond (hollow)', 'dot|Dot (filled)', 'circle|Circle (hollow)', 'bar|Bar (one)', 'only_one|Two Bars (exactly one)', 'many|Crow Foot (many)', 'one_or_many|One or Many', 'zero_or_many|Zero or Many', 'zero_or_one|Zero or One', 'cross|Cross']">arrow</Property>
+      </PropertyGroup>
+      <PropertyGroup name="Metrics">
+        <Property name="bendAt" displayName="Bend Position (%)" type="Num" p:min="0" p:max="100">50</Property>
+        <Property name="labelAt" displayName="Label Position (%)" type="Num" p:min="0" p:max="100">50</Property>
+        <Property name="elbowRadius" displayName="Elbow Radius" type="Num" p:min="0"><E>new Num(collection.numSetting("radius", 0, 1000))</E></Property>
+        <Property name="markerSize" displayName="Marker Size" type="Num" p:min="0"><E>new Num(collection.markerSizeDefault())</E></Property>
+      </PropertyGroup>
+    </Properties>
+    <Behaviors>
+      <For ref="hit">
+        <D>collection.connectorRoute($startPin, $endPin, $routing, $startSide, $endSide, $bendAt, $elbowRadius, $markerSize, $startMarker, $endMarker, $strokeStyle, $labelAt).path</D>
+      </For>
+      <For ref="line">
+        <StrokeColor>$strokeColor</StrokeColor>
+        <StrokeStyle>$strokeStyle</StrokeStyle>
+        <D>collection.connectorRoute($startPin, $endPin, $routing, $startSide, $endSide, $bendAt, $elbowRadius, $markerSize, $startMarker, $endMarker, $strokeStyle, $labelAt).path</D>
+      </For>
+      <For ref="markerHollow">
+        <Fill>$markerFillColor</Fill>
+        <StrokeColor>$strokeColor</StrokeColor>
+        <StrokeStyle>new StrokeStyle($strokeStyle.w, "")</StrokeStyle>
+        <D>collection.connectorRoute($startPin, $endPin, $routing, $startSide, $endSide, $bendAt, $elbowRadius, $markerSize, $startMarker, $endMarker, $strokeStyle, $labelAt).hollowMarkerPath</D>
+      </For>
+      <For ref="markerFill">
+        <Fill>$strokeColor</Fill>
+        <D>collection.connectorRoute($startPin, $endPin, $routing, $startSide, $endSide, $bendAt, $elbowRadius, $markerSize, $startMarker, $endMarker, $strokeStyle, $labelAt).fillMarkerPath</D>
+      </For>
+      <For ref="markerStroke">
+        <StrokeColor>$strokeColor</StrokeColor>
+        <StrokeStyle>new StrokeStyle($strokeStyle.w, "")</StrokeStyle>
+        <D>collection.connectorRoute($startPin, $endPin, $routing, $startSide, $endSide, $bendAt, $elbowRadius, $markerSize, $startMarker, $endMarker, $strokeStyle, $labelAt).strokeMarkerPath</D>
+      </For>
+      <For ref="labelText">
+        <Visibility>$label.value.trim().length > 0</Visibility>
+        <Font>$textFont</Font>
+        <Fill>$textColor</Fill>
+        <TextContent>$label</TextContent>
+        <BoxFit>
+          <Arg>collection.labelBound(collection.connectorRoute($startPin, $endPin, $routing, $startSide, $endSide, $bendAt, $elbowRadius, $markerSize, $startMarker, $endMarker, $strokeStyle, $labelAt), 2, 2)</Arg>
+          <Arg>new Alignment(1, 1)</Arg>
+        </BoxFit>
+      </For>
+      <For ref="labelBack">
+        <Visibility>$label.value.trim().length > 0</Visibility>
+        <Fill>$labelFillColor</Fill>
+        <D><![CDATA[
+          (() => {
+            //depends $label, $textFont
+            var route = collection.connectorRoute($startPin, $endPin, $routing, $startSide, $endSide, $bendAt, $elbowRadius, $markerSize, $startMarker, $endMarker, $strokeStyle, $labelAt);
+            var text = F.getObjectBoundingBox("labelText");
+            var w = Math.ceil((text ? text.w : 0) || 0) + 8;
+            var h = Math.ceil((text ? text.h : 0) || 0) + 4;
+            var b = collection.labelBound(route, w, h);
+            return collection.roundedRectPath(b.x, b.y, b.w, b.h, 2);
+          })()
+        ]]></D>
+      </For>
+      <For ref="startLabelText">
+        <Visibility>$startLabel.value.trim().length > 0</Visibility>
+        <Font>$textFont</Font>
+        <Fill>$textColor</Fill>
+        <TextContent>$startLabel</TextContent>
+        <BoxFit>
+          <Arg>collection.endLabelBound(collection.connectorRoute($startPin, $endPin, $routing, $startSide, $endSide, $bendAt, $elbowRadius, $markerSize, $startMarker, $endMarker, $strokeStyle, $labelAt), "start", 0, 0)</Arg>
+          <Arg>collection.endLabelAlign(collection.connectorRoute($startPin, $endPin, $routing, $startSide, $endSide, $bendAt, $elbowRadius, $markerSize, $startMarker, $endMarker, $strokeStyle, $labelAt), "start")</Arg>
+        </BoxFit>
+      </For>
+      <For ref="endLabelText">
+        <Visibility>$endLabel.value.trim().length > 0</Visibility>
+        <Font>$textFont</Font>
+        <Fill>$textColor</Fill>
+        <TextContent>$endLabel</TextContent>
+        <BoxFit>
+          <Arg>collection.endLabelBound(collection.connectorRoute($startPin, $endPin, $routing, $startSide, $endSide, $bendAt, $elbowRadius, $markerSize, $startMarker, $endMarker, $strokeStyle, $labelAt), "end", 0, 0)</Arg>
+          <Arg>collection.endLabelAlign(collection.connectorRoute($startPin, $endPin, $routing, $startSide, $endSide, $bendAt, $elbowRadius, $markerSize, $startMarker, $endMarker, $strokeStyle, $labelAt), "end")</Arg>
+        </BoxFit>
+      </For>
+    </Behaviors>
+    <Actions>
+      <Action id="reverseDirection" displayName="Reverse Direction">
+        <Impl><![CDATA[
+          /* The pins stay where they are, so a connection to a node is kept. */
+          var shape = this;
+          [["startMarker", "endMarker"], ["startLabel", "endLabel"]].forEach(function (pair) {
+            var first = shape.getProperty(pair[0]);
+            var second = shape.getProperty(pair[1]);
+            shape.setProperty(pair[0], second);
+            shape.setProperty(pair[1], first);
+          });
+        ]]></Impl>
+      </Action>
+    </Actions>
+    <p:Content xmlns:p="http://www.evolus.vn/Namespace/Pencil" xmlns="http://www.w3.org/2000/svg">
+      <path id="hit" fill="none" stroke="#000000" stroke-opacity="0" stroke-width="12" />
+      <path id="line" fill="none" stroke-linejoin="round" />
+      <path id="markerHollow" stroke-linejoin="miter" />
+      <path id="markerFill" stroke="none" />
+      <path id="markerStroke" fill="none" stroke-linejoin="miter" />
+      <path id="labelBack" stroke="none" />
+      <text id="labelText" />
+      <text id="startLabelText" />
+      <text id="endLabelText" />
+    </p:Content>
+  </Shape>
+
+  <!--
+    Form styles of node (spec sections 5 and 6.1). Each writes the form, its default box and its
+    formSize from collection.FORM_STYLES, scaled to the defaultFont setting. The base shape is the
+    rectangle, so there is no "rectangle" style. Display names carry the flowchart term, so a
+    search for "decision" finds the diamond.
+  -->
+  <Shortcut id="pill" displayName="Pill (Terminator, Start/End)" to="node" icon="icons/pill.png">
+    <PropertyValue name="form">rectangle</PropertyValue>
+    <PropertyValue name="box"><E>collection.formStyleBox("pill")</E></PropertyValue>
+    <PropertyValue name="formSize"><E>collection.formStyleSize("pill")</E></PropertyValue>
+    <PropertyValue name="radius"><E>collection.formStyleRadius("pill")</E></PropertyValue>
+  </Shortcut>
+  <Shortcut id="ellipse" displayName="Ellipse" to="node" icon="icons/ellipse.png">
+    <PropertyValue name="form">ellipse</PropertyValue>
+    <PropertyValue name="box"><E>collection.formStyleBox("ellipse")</E></PropertyValue>
+    <PropertyValue name="formSize"><E>collection.formStyleSize("ellipse")</E></PropertyValue>
+  </Shortcut>
+  <Shortcut id="circle" displayName="Circle (Reference)" to="node" icon="icons/circle.png">
+    <PropertyValue name="form">ellipse</PropertyValue>
+    <PropertyValue name="box"><E>collection.formStyleBox("circle")</E></PropertyValue>
+    <PropertyValue name="formSize"><E>collection.formStyleSize("circle")</E></PropertyValue>
+  </Shortcut>
+  <Shortcut id="diamond" displayName="Diamond (Decision)" to="node" icon="icons/diamond.png">
+    <PropertyValue name="form">diamond</PropertyValue>
+    <PropertyValue name="box"><E>collection.formStyleBox("diamond")</E></PropertyValue>
+    <PropertyValue name="formSize"><E>collection.formStyleSize("diamond")</E></PropertyValue>
+  </Shortcut>
+  <Shortcut id="parallelogram" displayName="Parallelogram (Data, Input/Output)" to="node" icon="icons/parallelogram.png">
+    <PropertyValue name="form">parallelogram</PropertyValue>
+    <PropertyValue name="box"><E>collection.formStyleBox("parallelogram")</E></PropertyValue>
+    <PropertyValue name="formSize"><E>collection.formStyleSize("parallelogram")</E></PropertyValue>
+  </Shortcut>
+  <Shortcut id="hexagon" displayName="Hexagon (Preparation)" to="node" icon="icons/hexagon.png">
+    <PropertyValue name="form">hexagon</PropertyValue>
+    <PropertyValue name="box"><E>collection.formStyleBox("hexagon")</E></PropertyValue>
+    <PropertyValue name="formSize"><E>collection.formStyleSize("hexagon")</E></PropertyValue>
+  </Shortcut>
+  <Shortcut id="cylinder" displayName="Cylinder (Database)" to="node" icon="icons/cylinder.png">
+    <PropertyValue name="form">cylinder</PropertyValue>
+    <PropertyValue name="box"><E>collection.formStyleBox("cylinder")</E></PropertyValue>
+    <PropertyValue name="formSize"><E>collection.formStyleSize("cylinder")</E></PropertyValue>
+  </Shortcut>
+  <Shortcut id="document" displayName="Document" to="node" icon="icons/document.png">
+    <PropertyValue name="form">document</PropertyValue>
+    <PropertyValue name="box"><E>collection.formStyleBox("document")</E></PropertyValue>
+    <PropertyValue name="formSize"><E>collection.formStyleSize("document")</E></PropertyValue>
+  </Shortcut>
+  <Shortcut id="note" displayName="Note (Comment)" to="node" icon="icons/note.png">
+    <PropertyValue name="form">note</PropertyValue>
+    <PropertyValue name="box"><E>collection.formStyleBox("note")</E></PropertyValue>
+    <PropertyValue name="formSize"><E>collection.formStyleSize("note")</E></PropertyValue>
+  </Shortcut>
+  <Shortcut id="cloud" displayName="Cloud" to="node" icon="icons/cloud.png">
+    <PropertyValue name="form">cloud</PropertyValue>
+    <PropertyValue name="box"><E>collection.formStyleBox("cloud")</E></PropertyValue>
+    <PropertyValue name="formSize"><E>collection.formStyleSize("cloud")</E></PropertyValue>
+  </Shortcut>
+  <Shortcut id="person" displayName="Person (Actor)" to="node" icon="icons/person.png">
+    <PropertyValue name="form">person</PropertyValue>
+    <PropertyValue name="box"><E>collection.formStyleBox("person")</E></PropertyValue>
+    <PropertyValue name="formSize"><E>collection.formStyleSize("person")</E></PropertyValue>
+  </Shortcut>
+  <Shortcut id="package" displayName="Package (Folder)" to="node" icon="icons/package.png">
+    <PropertyValue name="form">package</PropertyValue>
+    <PropertyValue name="box"><E>collection.formStyleBox("package")</E></PropertyValue>
+    <PropertyValue name="formSize"><E>collection.formStyleSize("package")</E></PropertyValue>
+  </Shortcut>
+  <Shortcut id="box3d" displayName="3D Box (Deployment Node)" to="node" icon="icons/box3d.png">
+    <PropertyValue name="form">box3d</PropertyValue>
+    <PropertyValue name="box"><E>collection.formStyleBox("box3d")</E></PropertyValue>
+    <PropertyValue name="formSize"><E>collection.formStyleSize("box3d")</E></PropertyValue>
+  </Shortcut>
+
+  <!--
+    Colour styles of node (spec section 6.1): the 4 roles and the 8 hues. Each writes the six
+    paint values of collection.NODE_STYLES and nothing else, so it combines with a form style in a
+    style array, form first. The "Color: ..." actions of node write the same values.
+  -->
+  <Shortcut id="neutral" displayName="Neutral" to="node" icon="icons/neutral.png">
+    <PropertyValue name="fillColor"><E>collection.nodeStyleColors("neutral").fillColor</E></PropertyValue>
+    <PropertyValue name="strokeColor"><E>collection.nodeStyleColors("neutral").strokeColor</E></PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.nodeStyleColors("neutral").strokeStyle</E></PropertyValue>
+    <PropertyValue name="textColor"><E>collection.nodeStyleColors("neutral").textColor</E></PropertyValue>
+    <PropertyValue name="tagColor"><E>collection.nodeStyleColors("neutral").tagColor</E></PropertyValue>
+    <PropertyValue name="descriptionColor"><E>collection.nodeStyleColors("neutral").descriptionColor</E></PropertyValue>
+  </Shortcut>
+  <Shortcut id="accent" displayName="Accent" to="node" icon="icons/accent.png">
+    <PropertyValue name="fillColor"><E>collection.nodeStyleColors("accent").fillColor</E></PropertyValue>
+    <PropertyValue name="strokeColor"><E>collection.nodeStyleColors("accent").strokeColor</E></PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.nodeStyleColors("accent").strokeStyle</E></PropertyValue>
+    <PropertyValue name="textColor"><E>collection.nodeStyleColors("accent").textColor</E></PropertyValue>
+    <PropertyValue name="tagColor"><E>collection.nodeStyleColors("accent").tagColor</E></PropertyValue>
+    <PropertyValue name="descriptionColor"><E>collection.nodeStyleColors("accent").descriptionColor</E></PropertyValue>
+  </Shortcut>
+  <Shortcut id="accent_solid" displayName="Accent Solid" to="node" icon="icons/accent_solid.png">
+    <PropertyValue name="fillColor"><E>collection.nodeStyleColors("accent_solid").fillColor</E></PropertyValue>
+    <PropertyValue name="strokeColor"><E>collection.nodeStyleColors("accent_solid").strokeColor</E></PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.nodeStyleColors("accent_solid").strokeStyle</E></PropertyValue>
+    <PropertyValue name="textColor"><E>collection.nodeStyleColors("accent_solid").textColor</E></PropertyValue>
+    <PropertyValue name="tagColor"><E>collection.nodeStyleColors("accent_solid").tagColor</E></PropertyValue>
+    <PropertyValue name="descriptionColor"><E>collection.nodeStyleColors("accent_solid").descriptionColor</E></PropertyValue>
+  </Shortcut>
+  <Shortcut id="placeholder" displayName="Placeholder (Planned, Optional)" to="node" icon="icons/placeholder.png">
+    <PropertyValue name="fillColor"><E>collection.nodeStyleColors("placeholder").fillColor</E></PropertyValue>
+    <PropertyValue name="strokeColor"><E>collection.nodeStyleColors("placeholder").strokeColor</E></PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.nodeStyleColors("placeholder").strokeStyle</E></PropertyValue>
+    <PropertyValue name="textColor"><E>collection.nodeStyleColors("placeholder").textColor</E></PropertyValue>
+    <PropertyValue name="tagColor"><E>collection.nodeStyleColors("placeholder").tagColor</E></PropertyValue>
+    <PropertyValue name="descriptionColor"><E>collection.nodeStyleColors("placeholder").descriptionColor</E></PropertyValue>
+  </Shortcut>
+  <Shortcut id="gray" displayName="Gray (Inactive, External)" to="node" icon="icons/gray.png">
+    <PropertyValue name="fillColor"><E>collection.nodeStyleColors("gray").fillColor</E></PropertyValue>
+    <PropertyValue name="strokeColor"><E>collection.nodeStyleColors("gray").strokeColor</E></PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.nodeStyleColors("gray").strokeStyle</E></PropertyValue>
+    <PropertyValue name="textColor"><E>collection.nodeStyleColors("gray").textColor</E></PropertyValue>
+    <PropertyValue name="tagColor"><E>collection.nodeStyleColors("gray").tagColor</E></PropertyValue>
+    <PropertyValue name="descriptionColor"><E>collection.nodeStyleColors("gray").descriptionColor</E></PropertyValue>
+  </Shortcut>
+  <Shortcut id="blue" displayName="Blue (Information)" to="node" icon="icons/blue.png">
+    <PropertyValue name="fillColor"><E>collection.nodeStyleColors("blue").fillColor</E></PropertyValue>
+    <PropertyValue name="strokeColor"><E>collection.nodeStyleColors("blue").strokeColor</E></PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.nodeStyleColors("blue").strokeStyle</E></PropertyValue>
+    <PropertyValue name="textColor"><E>collection.nodeStyleColors("blue").textColor</E></PropertyValue>
+    <PropertyValue name="tagColor"><E>collection.nodeStyleColors("blue").tagColor</E></PropertyValue>
+    <PropertyValue name="descriptionColor"><E>collection.nodeStyleColors("blue").descriptionColor</E></PropertyValue>
+  </Shortcut>
+  <Shortcut id="teal" displayName="Teal" to="node" icon="icons/teal.png">
+    <PropertyValue name="fillColor"><E>collection.nodeStyleColors("teal").fillColor</E></PropertyValue>
+    <PropertyValue name="strokeColor"><E>collection.nodeStyleColors("teal").strokeColor</E></PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.nodeStyleColors("teal").strokeStyle</E></PropertyValue>
+    <PropertyValue name="textColor"><E>collection.nodeStyleColors("teal").textColor</E></PropertyValue>
+    <PropertyValue name="tagColor"><E>collection.nodeStyleColors("teal").tagColor</E></PropertyValue>
+    <PropertyValue name="descriptionColor"><E>collection.nodeStyleColors("teal").descriptionColor</E></PropertyValue>
+  </Shortcut>
+  <Shortcut id="green" displayName="Green (Success)" to="node" icon="icons/green.png">
+    <PropertyValue name="fillColor"><E>collection.nodeStyleColors("green").fillColor</E></PropertyValue>
+    <PropertyValue name="strokeColor"><E>collection.nodeStyleColors("green").strokeColor</E></PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.nodeStyleColors("green").strokeStyle</E></PropertyValue>
+    <PropertyValue name="textColor"><E>collection.nodeStyleColors("green").textColor</E></PropertyValue>
+    <PropertyValue name="tagColor"><E>collection.nodeStyleColors("green").tagColor</E></PropertyValue>
+    <PropertyValue name="descriptionColor"><E>collection.nodeStyleColors("green").descriptionColor</E></PropertyValue>
+  </Shortcut>
+  <Shortcut id="yellow" displayName="Yellow (Warning)" to="node" icon="icons/yellow.png">
+    <PropertyValue name="fillColor"><E>collection.nodeStyleColors("yellow").fillColor</E></PropertyValue>
+    <PropertyValue name="strokeColor"><E>collection.nodeStyleColors("yellow").strokeColor</E></PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.nodeStyleColors("yellow").strokeStyle</E></PropertyValue>
+    <PropertyValue name="textColor"><E>collection.nodeStyleColors("yellow").textColor</E></PropertyValue>
+    <PropertyValue name="tagColor"><E>collection.nodeStyleColors("yellow").tagColor</E></PropertyValue>
+    <PropertyValue name="descriptionColor"><E>collection.nodeStyleColors("yellow").descriptionColor</E></PropertyValue>
+  </Shortcut>
+  <Shortcut id="orange" displayName="Orange" to="node" icon="icons/orange.png">
+    <PropertyValue name="fillColor"><E>collection.nodeStyleColors("orange").fillColor</E></PropertyValue>
+    <PropertyValue name="strokeColor"><E>collection.nodeStyleColors("orange").strokeColor</E></PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.nodeStyleColors("orange").strokeStyle</E></PropertyValue>
+    <PropertyValue name="textColor"><E>collection.nodeStyleColors("orange").textColor</E></PropertyValue>
+    <PropertyValue name="tagColor"><E>collection.nodeStyleColors("orange").tagColor</E></PropertyValue>
+    <PropertyValue name="descriptionColor"><E>collection.nodeStyleColors("orange").descriptionColor</E></PropertyValue>
+  </Shortcut>
+  <Shortcut id="red" displayName="Red (Danger)" to="node" icon="icons/red.png">
+    <PropertyValue name="fillColor"><E>collection.nodeStyleColors("red").fillColor</E></PropertyValue>
+    <PropertyValue name="strokeColor"><E>collection.nodeStyleColors("red").strokeColor</E></PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.nodeStyleColors("red").strokeStyle</E></PropertyValue>
+    <PropertyValue name="textColor"><E>collection.nodeStyleColors("red").textColor</E></PropertyValue>
+    <PropertyValue name="tagColor"><E>collection.nodeStyleColors("red").tagColor</E></PropertyValue>
+    <PropertyValue name="descriptionColor"><E>collection.nodeStyleColors("red").descriptionColor</E></PropertyValue>
+  </Shortcut>
+  <Shortcut id="pink" displayName="Pink" to="node" icon="icons/pink.png">
+    <PropertyValue name="fillColor"><E>collection.nodeStyleColors("pink").fillColor</E></PropertyValue>
+    <PropertyValue name="strokeColor"><E>collection.nodeStyleColors("pink").strokeColor</E></PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.nodeStyleColors("pink").strokeStyle</E></PropertyValue>
+    <PropertyValue name="textColor"><E>collection.nodeStyleColors("pink").textColor</E></PropertyValue>
+    <PropertyValue name="tagColor"><E>collection.nodeStyleColors("pink").tagColor</E></PropertyValue>
+    <PropertyValue name="descriptionColor"><E>collection.nodeStyleColors("pink").descriptionColor</E></PropertyValue>
+  </Shortcut>
+
+  <!--
+    Text styles of node: free text without an outline. Besides the paints they write the box, the
+    font, the alignment and zero paddings, so the text starts at the corner of its box.
+  -->
+  <Shortcut id="text" displayName="Text" to="node" icon="icons/text.png">
+    <PropertyValue name="fillColor"><E>collection.nodeStyleColors("text").fillColor</E></PropertyValue>
+    <PropertyValue name="strokeColor"><E>collection.nodeStyleColors("text").strokeColor</E></PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.nodeStyleColors("text").strokeStyle</E></PropertyValue>
+    <PropertyValue name="textColor"><E>collection.nodeStyleColors("text").textColor</E></PropertyValue>
+    <PropertyValue name="tagColor"><E>collection.nodeStyleColors("text").tagColor</E></PropertyValue>
+    <PropertyValue name="descriptionColor"><E>collection.nodeStyleColors("text").descriptionColor</E></PropertyValue>
+    <PropertyValue name="form">rectangle</PropertyValue>
+    <PropertyValue name="box"><E>collection.nodeStyleBox("text")</E></PropertyValue>
+    <PropertyValue name="textFont"><E>collection.nodeStyleFont("text")</E></PropertyValue>
+    <PropertyValue name="textAlign"><E>collection.nodeStyleAlign("text")</E></PropertyValue>
+    <PropertyValue name="paddingX"><E>collection.nodeStylePadding("text", "x")</E></PropertyValue>
+    <PropertyValue name="paddingY"><E>collection.nodeStylePadding("text", "y")</E></PropertyValue>
+    <PropertyValue name="label"><![CDATA[Text]]></PropertyValue>
+  </Shortcut>
+  <Shortcut id="title" displayName="Title (Diagram Title)" to="node" icon="icons/title.png">
+    <PropertyValue name="fillColor"><E>collection.nodeStyleColors("title").fillColor</E></PropertyValue>
+    <PropertyValue name="strokeColor"><E>collection.nodeStyleColors("title").strokeColor</E></PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.nodeStyleColors("title").strokeStyle</E></PropertyValue>
+    <PropertyValue name="textColor"><E>collection.nodeStyleColors("title").textColor</E></PropertyValue>
+    <PropertyValue name="tagColor"><E>collection.nodeStyleColors("title").tagColor</E></PropertyValue>
+    <PropertyValue name="descriptionColor"><E>collection.nodeStyleColors("title").descriptionColor</E></PropertyValue>
+    <PropertyValue name="form">rectangle</PropertyValue>
+    <PropertyValue name="box"><E>collection.nodeStyleBox("title")</E></PropertyValue>
+    <PropertyValue name="textFont"><E>collection.nodeStyleFont("title")</E></PropertyValue>
+    <PropertyValue name="textAlign"><E>collection.nodeStyleAlign("title")</E></PropertyValue>
+    <PropertyValue name="paddingX"><E>collection.nodeStylePadding("title", "x")</E></PropertyValue>
+    <PropertyValue name="paddingY"><E>collection.nodeStylePadding("title", "y")</E></PropertyValue>
+    <PropertyValue name="label"><![CDATA[Diagram Title]]></PropertyValue>
+  </Shortcut>
+  <Shortcut id="caption" displayName="Caption (Legend Text, Annotation)" to="node" icon="icons/caption.png">
+    <PropertyValue name="fillColor"><E>collection.nodeStyleColors("caption").fillColor</E></PropertyValue>
+    <PropertyValue name="strokeColor"><E>collection.nodeStyleColors("caption").strokeColor</E></PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.nodeStyleColors("caption").strokeStyle</E></PropertyValue>
+    <PropertyValue name="textColor"><E>collection.nodeStyleColors("caption").textColor</E></PropertyValue>
+    <PropertyValue name="tagColor"><E>collection.nodeStyleColors("caption").tagColor</E></PropertyValue>
+    <PropertyValue name="descriptionColor"><E>collection.nodeStyleColors("caption").descriptionColor</E></PropertyValue>
+    <PropertyValue name="form">rectangle</PropertyValue>
+    <PropertyValue name="box"><E>collection.nodeStyleBox("caption")</E></PropertyValue>
+    <PropertyValue name="textFont"><E>collection.nodeStyleFont("caption")</E></PropertyValue>
+    <PropertyValue name="textAlign"><E>collection.nodeStyleAlign("caption")</E></PropertyValue>
+    <PropertyValue name="paddingX"><E>collection.nodeStylePadding("caption", "x")</E></PropertyValue>
+    <PropertyValue name="paddingY"><E>collection.nodeStylePadding("caption", "y")</E></PropertyValue>
+    <PropertyValue name="label"><![CDATA[Caption]]></PropertyValue>
+  </Shortcut>
+
+  <!--
+    C4 element styles: the box, a 600 weight label and a sample tag and description, to be
+    replaced. The element type always goes into the tag, because colour alone does not tell a
+    container from a component.
+  -->
+  <Shortcut id="c4_person" displayName="C4 Person" to="node" icon="icons/c4_person.png">
+    <PropertyValue name="fillColor"><E>collection.nodeStyleColors("c4_person").fillColor</E></PropertyValue>
+    <PropertyValue name="strokeColor"><E>collection.nodeStyleColors("c4_person").strokeColor</E></PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.nodeStyleColors("c4_person").strokeStyle</E></PropertyValue>
+    <PropertyValue name="textColor"><E>collection.nodeStyleColors("c4_person").textColor</E></PropertyValue>
+    <PropertyValue name="tagColor"><E>collection.nodeStyleColors("c4_person").tagColor</E></PropertyValue>
+    <PropertyValue name="descriptionColor"><E>collection.nodeStyleColors("c4_person").descriptionColor</E></PropertyValue>
+    <PropertyValue name="form">person</PropertyValue>
+    <PropertyValue name="box"><E>collection.nodeStyleBox("c4_person")</E></PropertyValue>
+    <PropertyValue name="formSize"><E>collection.nodeStyleSize("c4_person")</E></PropertyValue>
+    <PropertyValue name="textFont"><E>collection.nodeStyleFont("c4_person")</E></PropertyValue>
+    <PropertyValue name="label"><![CDATA[Person]]></PropertyValue>
+    <PropertyValue name="tag"><![CDATA[[Person]]]></PropertyValue>
+    <PropertyValue name="description"><![CDATA[A user of the system.]]></PropertyValue>
+  </Shortcut>
+  <Shortcut id="c4_system" displayName="C4 Software System" to="node" icon="icons/c4_system.png">
+    <PropertyValue name="fillColor"><E>collection.nodeStyleColors("c4_system").fillColor</E></PropertyValue>
+    <PropertyValue name="strokeColor"><E>collection.nodeStyleColors("c4_system").strokeColor</E></PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.nodeStyleColors("c4_system").strokeStyle</E></PropertyValue>
+    <PropertyValue name="textColor"><E>collection.nodeStyleColors("c4_system").textColor</E></PropertyValue>
+    <PropertyValue name="tagColor"><E>collection.nodeStyleColors("c4_system").tagColor</E></PropertyValue>
+    <PropertyValue name="descriptionColor"><E>collection.nodeStyleColors("c4_system").descriptionColor</E></PropertyValue>
+    <PropertyValue name="form">rectangle</PropertyValue>
+    <PropertyValue name="box"><E>collection.nodeStyleBox("c4_system")</E></PropertyValue>
+    <PropertyValue name="formSize"><E>collection.nodeStyleSize("c4_system")</E></PropertyValue>
+    <PropertyValue name="textFont"><E>collection.nodeStyleFont("c4_system")</E></PropertyValue>
+    <PropertyValue name="label"><![CDATA[Software System]]></PropertyValue>
+    <PropertyValue name="tag"><![CDATA[[Software System]]]></PropertyValue>
+    <PropertyValue name="description"><![CDATA[What the system does.]]></PropertyValue>
+  </Shortcut>
+  <Shortcut id="c4_container" displayName="C4 Container" to="node" icon="icons/c4_container.png">
+    <PropertyValue name="fillColor"><E>collection.nodeStyleColors("c4_container").fillColor</E></PropertyValue>
+    <PropertyValue name="strokeColor"><E>collection.nodeStyleColors("c4_container").strokeColor</E></PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.nodeStyleColors("c4_container").strokeStyle</E></PropertyValue>
+    <PropertyValue name="textColor"><E>collection.nodeStyleColors("c4_container").textColor</E></PropertyValue>
+    <PropertyValue name="tagColor"><E>collection.nodeStyleColors("c4_container").tagColor</E></PropertyValue>
+    <PropertyValue name="descriptionColor"><E>collection.nodeStyleColors("c4_container").descriptionColor</E></PropertyValue>
+    <PropertyValue name="form">rectangle</PropertyValue>
+    <PropertyValue name="box"><E>collection.nodeStyleBox("c4_container")</E></PropertyValue>
+    <PropertyValue name="formSize"><E>collection.nodeStyleSize("c4_container")</E></PropertyValue>
+    <PropertyValue name="textFont"><E>collection.nodeStyleFont("c4_container")</E></PropertyValue>
+    <PropertyValue name="label"><![CDATA[Container]]></PropertyValue>
+    <PropertyValue name="tag"><![CDATA[[Container: Technology]]]></PropertyValue>
+    <PropertyValue name="description"><![CDATA[What the container does.]]></PropertyValue>
+  </Shortcut>
+  <Shortcut id="c4_component" displayName="C4 Component" to="node" icon="icons/c4_component.png">
+    <PropertyValue name="fillColor"><E>collection.nodeStyleColors("c4_component").fillColor</E></PropertyValue>
+    <PropertyValue name="strokeColor"><E>collection.nodeStyleColors("c4_component").strokeColor</E></PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.nodeStyleColors("c4_component").strokeStyle</E></PropertyValue>
+    <PropertyValue name="textColor"><E>collection.nodeStyleColors("c4_component").textColor</E></PropertyValue>
+    <PropertyValue name="tagColor"><E>collection.nodeStyleColors("c4_component").tagColor</E></PropertyValue>
+    <PropertyValue name="descriptionColor"><E>collection.nodeStyleColors("c4_component").descriptionColor</E></PropertyValue>
+    <PropertyValue name="form">rectangle</PropertyValue>
+    <PropertyValue name="box"><E>collection.nodeStyleBox("c4_component")</E></PropertyValue>
+    <PropertyValue name="formSize"><E>collection.nodeStyleSize("c4_component")</E></PropertyValue>
+    <PropertyValue name="textFont"><E>collection.nodeStyleFont("c4_component")</E></PropertyValue>
+    <PropertyValue name="label"><![CDATA[Component]]></PropertyValue>
+    <PropertyValue name="tag"><![CDATA[[Component: Technology]]]></PropertyValue>
+    <PropertyValue name="description"><![CDATA[What the component does.]]></PropertyValue>
+  </Shortcut>
+  <Shortcut id="c4_external" displayName="C4 External System" to="node" icon="icons/c4_external.png">
+    <PropertyValue name="fillColor"><E>collection.nodeStyleColors("c4_external").fillColor</E></PropertyValue>
+    <PropertyValue name="strokeColor"><E>collection.nodeStyleColors("c4_external").strokeColor</E></PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.nodeStyleColors("c4_external").strokeStyle</E></PropertyValue>
+    <PropertyValue name="textColor"><E>collection.nodeStyleColors("c4_external").textColor</E></PropertyValue>
+    <PropertyValue name="tagColor"><E>collection.nodeStyleColors("c4_external").tagColor</E></PropertyValue>
+    <PropertyValue name="descriptionColor"><E>collection.nodeStyleColors("c4_external").descriptionColor</E></PropertyValue>
+    <PropertyValue name="form">rectangle</PropertyValue>
+    <PropertyValue name="box"><E>collection.nodeStyleBox("c4_external")</E></PropertyValue>
+    <PropertyValue name="formSize"><E>collection.nodeStyleSize("c4_external")</E></PropertyValue>
+    <PropertyValue name="textFont"><E>collection.nodeStyleFont("c4_external")</E></PropertyValue>
+    <PropertyValue name="label"><![CDATA[External System]]></PropertyValue>
+    <PropertyValue name="tag"><![CDATA[[Software System]]]></PropertyValue>
+    <PropertyValue name="description"><![CDATA[A system outside the scope.]]></PropertyValue>
+  </Shortcut>
+
+  <!-- The start of a state diagram: a filled dot. The end state is two circles, composed by hand. -->
+  <Shortcut id="state_start" displayName="State Start (Initial State)" to="node" icon="icons/state_start.png">
+    <PropertyValue name="fillColor"><E>collection.nodeStyleColors("state_start").fillColor</E></PropertyValue>
+    <PropertyValue name="strokeColor"><E>collection.nodeStyleColors("state_start").strokeColor</E></PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.nodeStyleColors("state_start").strokeStyle</E></PropertyValue>
+    <PropertyValue name="textColor"><E>collection.nodeStyleColors("state_start").textColor</E></PropertyValue>
+    <PropertyValue name="tagColor"><E>collection.nodeStyleColors("state_start").tagColor</E></PropertyValue>
+    <PropertyValue name="descriptionColor"><E>collection.nodeStyleColors("state_start").descriptionColor</E></PropertyValue>
+    <PropertyValue name="form">ellipse</PropertyValue>
+    <PropertyValue name="box"><E>collection.nodeStyleBox("state_start")</E></PropertyValue>
+    <PropertyValue name="formSize"><E>collection.nodeStyleSize("state_start")</E></PropertyValue>
+    <PropertyValue name="label"></PropertyValue>
+  </Shortcut>
+
+  <!--
+    Named styles of container (spec section 6.2). Each writes the whole look from its row of
+    collection.CONTAINER_STYLES: the four paints, the line style, the header kind, the box, the
+    header size, the radius, the title and its alignment. So applying one over another leaves
+    nothing of the first.
+  -->
+  <Shortcut id="boundary" displayName="Boundary (C4, Trust Zone)" to="container" icon="icons/boundary.png">
+    <PropertyValue name="fillColor"><E>collection.containerStyleValues("boundary").fillColor</E></PropertyValue>
+    <PropertyValue name="strokeColor"><E>collection.containerStyleValues("boundary").strokeColor</E></PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.containerStyleValues("boundary").strokeStyle</E></PropertyValue>
+    <PropertyValue name="headerFillColor"><E>collection.containerStyleValues("boundary").headerFillColor</E></PropertyValue>
+    <PropertyValue name="textColor"><E>collection.containerStyleValues("boundary").textColor</E></PropertyValue>
+    <PropertyValue name="box"><E>collection.containerStyleValues("boundary").box</E></PropertyValue>
+    <PropertyValue name="headerSize"><E>collection.containerStyleValues("boundary").headerSize</E></PropertyValue>
+    <PropertyValue name="radius"><E>collection.containerStyleValues("boundary").radius</E></PropertyValue>
+    <PropertyValue name="textAlign"><E>collection.containerStyleValues("boundary").textAlign</E></PropertyValue>
+    <PropertyValue name="header">label</PropertyValue>
+    <PropertyValue name="title"><![CDATA[Boundary]]></PropertyValue>
+  </Shortcut>
+  <Shortcut id="zone" displayName="Zone (Background Area)" to="container" icon="icons/zone.png">
+    <PropertyValue name="fillColor"><E>collection.containerStyleValues("zone").fillColor</E></PropertyValue>
+    <PropertyValue name="strokeColor"><E>collection.containerStyleValues("zone").strokeColor</E></PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.containerStyleValues("zone").strokeStyle</E></PropertyValue>
+    <PropertyValue name="headerFillColor"><E>collection.containerStyleValues("zone").headerFillColor</E></PropertyValue>
+    <PropertyValue name="textColor"><E>collection.containerStyleValues("zone").textColor</E></PropertyValue>
+    <PropertyValue name="box"><E>collection.containerStyleValues("zone").box</E></PropertyValue>
+    <PropertyValue name="headerSize"><E>collection.containerStyleValues("zone").headerSize</E></PropertyValue>
+    <PropertyValue name="radius"><E>collection.containerStyleValues("zone").radius</E></PropertyValue>
+    <PropertyValue name="textAlign"><E>collection.containerStyleValues("zone").textAlign</E></PropertyValue>
+    <PropertyValue name="header">label</PropertyValue>
+    <PropertyValue name="title"><![CDATA[Zone]]></PropertyValue>
+  </Shortcut>
+  <Shortcut id="lane_horizontal" displayName="Horizontal Lane (Swimlane)" to="container" icon="icons/lane_horizontal.png">
+    <PropertyValue name="fillColor"><E>collection.containerStyleValues("lane_horizontal").fillColor</E></PropertyValue>
+    <PropertyValue name="strokeColor"><E>collection.containerStyleValues("lane_horizontal").strokeColor</E></PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.containerStyleValues("lane_horizontal").strokeStyle</E></PropertyValue>
+    <PropertyValue name="headerFillColor"><E>collection.containerStyleValues("lane_horizontal").headerFillColor</E></PropertyValue>
+    <PropertyValue name="textColor"><E>collection.containerStyleValues("lane_horizontal").textColor</E></PropertyValue>
+    <PropertyValue name="box"><E>collection.containerStyleValues("lane_horizontal").box</E></PropertyValue>
+    <PropertyValue name="headerSize"><E>collection.containerStyleValues("lane_horizontal").headerSize</E></PropertyValue>
+    <PropertyValue name="radius"><E>collection.containerStyleValues("lane_horizontal").radius</E></PropertyValue>
+    <PropertyValue name="textAlign"><E>collection.containerStyleValues("lane_horizontal").textAlign</E></PropertyValue>
+    <PropertyValue name="header">left</PropertyValue>
+    <PropertyValue name="title"><![CDATA[Lane]]></PropertyValue>
+  </Shortcut>
+  <Shortcut id="lane_vertical" displayName="Vertical Lane (Swimlane)" to="container" icon="icons/lane_vertical.png">
+    <PropertyValue name="fillColor"><E>collection.containerStyleValues("lane_vertical").fillColor</E></PropertyValue>
+    <PropertyValue name="strokeColor"><E>collection.containerStyleValues("lane_vertical").strokeColor</E></PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.containerStyleValues("lane_vertical").strokeStyle</E></PropertyValue>
+    <PropertyValue name="headerFillColor"><E>collection.containerStyleValues("lane_vertical").headerFillColor</E></PropertyValue>
+    <PropertyValue name="textColor"><E>collection.containerStyleValues("lane_vertical").textColor</E></PropertyValue>
+    <PropertyValue name="box"><E>collection.containerStyleValues("lane_vertical").box</E></PropertyValue>
+    <PropertyValue name="headerSize"><E>collection.containerStyleValues("lane_vertical").headerSize</E></PropertyValue>
+    <PropertyValue name="radius"><E>collection.containerStyleValues("lane_vertical").radius</E></PropertyValue>
+    <PropertyValue name="textAlign"><E>collection.containerStyleValues("lane_vertical").textAlign</E></PropertyValue>
+    <PropertyValue name="header">top</PropertyValue>
+    <PropertyValue name="title"><![CDATA[Lane]]></PropertyValue>
+  </Shortcut>
+  <Shortcut id="pool" displayName="Pool (Swimlane Set)" to="container" icon="icons/pool.png">
+    <PropertyValue name="fillColor"><E>collection.containerStyleValues("pool").fillColor</E></PropertyValue>
+    <PropertyValue name="strokeColor"><E>collection.containerStyleValues("pool").strokeColor</E></PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.containerStyleValues("pool").strokeStyle</E></PropertyValue>
+    <PropertyValue name="headerFillColor"><E>collection.containerStyleValues("pool").headerFillColor</E></PropertyValue>
+    <PropertyValue name="textColor"><E>collection.containerStyleValues("pool").textColor</E></PropertyValue>
+    <PropertyValue name="box"><E>collection.containerStyleValues("pool").box</E></PropertyValue>
+    <PropertyValue name="headerSize"><E>collection.containerStyleValues("pool").headerSize</E></PropertyValue>
+    <PropertyValue name="radius"><E>collection.containerStyleValues("pool").radius</E></PropertyValue>
+    <PropertyValue name="textAlign"><E>collection.containerStyleValues("pool").textAlign</E></PropertyValue>
+    <PropertyValue name="header">left</PropertyValue>
+    <PropertyValue name="title"><![CDATA[Pool]]></PropertyValue>
+  </Shortcut>
+  <Shortcut id="frame" displayName="Frame (UML Fragment, Loop, Alt)" to="container" icon="icons/frame.png">
+    <PropertyValue name="fillColor"><E>collection.containerStyleValues("frame").fillColor</E></PropertyValue>
+    <PropertyValue name="strokeColor"><E>collection.containerStyleValues("frame").strokeColor</E></PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.containerStyleValues("frame").strokeStyle</E></PropertyValue>
+    <PropertyValue name="headerFillColor"><E>collection.containerStyleValues("frame").headerFillColor</E></PropertyValue>
+    <PropertyValue name="textColor"><E>collection.containerStyleValues("frame").textColor</E></PropertyValue>
+    <PropertyValue name="box"><E>collection.containerStyleValues("frame").box</E></PropertyValue>
+    <PropertyValue name="headerSize"><E>collection.containerStyleValues("frame").headerSize</E></PropertyValue>
+    <PropertyValue name="radius"><E>collection.containerStyleValues("frame").radius</E></PropertyValue>
+    <PropertyValue name="textAlign"><E>collection.containerStyleValues("frame").textAlign</E></PropertyValue>
+    <PropertyValue name="header">tab</PropertyValue>
+    <PropertyValue name="title"><![CDATA[Frame]]></PropertyValue>
+  </Shortcut>
+  <Shortcut id="legend" displayName="Legend" to="container" icon="icons/legend.png">
+    <PropertyValue name="fillColor"><E>collection.containerStyleValues("legend").fillColor</E></PropertyValue>
+    <PropertyValue name="strokeColor"><E>collection.containerStyleValues("legend").strokeColor</E></PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.containerStyleValues("legend").strokeStyle</E></PropertyValue>
+    <PropertyValue name="headerFillColor"><E>collection.containerStyleValues("legend").headerFillColor</E></PropertyValue>
+    <PropertyValue name="textColor"><E>collection.containerStyleValues("legend").textColor</E></PropertyValue>
+    <PropertyValue name="box"><E>collection.containerStyleValues("legend").box</E></PropertyValue>
+    <PropertyValue name="headerSize"><E>collection.containerStyleValues("legend").headerSize</E></PropertyValue>
+    <PropertyValue name="radius"><E>collection.containerStyleValues("legend").radius</E></PropertyValue>
+    <PropertyValue name="textAlign"><E>collection.containerStyleValues("legend").textAlign</E></PropertyValue>
+    <PropertyValue name="header">label</PropertyValue>
+    <PropertyValue name="title"><![CDATA[Legend]]></PropertyValue>
+  </Shortcut>
+
+  <!--
+    Named styles of connector (spec section 6.3). Each writes both markers and the line style, so
+    applying one to a placed connector gives the same line as dropping it from the palette.
+    "branch" resets the sides to auto: a curved line must leave towards the other end, or it
+    crosses its own node.
+  -->
+  <Shortcut id="line" displayName="Line" to="connector" icon="icons/line.png">
+    <PropertyValue name="startMarker">none</PropertyValue>
+    <PropertyValue name="endMarker">none</PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.strokeOf()</E></PropertyValue>
+  </Shortcut>
+  <Shortcut id="arrow_open" displayName="Open Arrow (Async Message)" to="connector" icon="icons/arrow_open.png">
+    <PropertyValue name="startMarker">none</PropertyValue>
+    <PropertyValue name="endMarker">open</PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.strokeOf()</E></PropertyValue>
+  </Shortcut>
+  <Shortcut id="arrow_both" displayName="Two-Way Arrow" to="connector" icon="icons/arrow_both.png">
+    <PropertyValue name="startMarker">arrow</PropertyValue>
+    <PropertyValue name="endMarker">arrow</PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.strokeOf()</E></PropertyValue>
+  </Shortcut>
+  <Shortcut id="arrow_dashed" displayName="Dashed Arrow" to="connector" icon="icons/arrow_dashed.png">
+    <PropertyValue name="startMarker">none</PropertyValue>
+    <PropertyValue name="endMarker">arrow</PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.strokeOf(undefined, "5,5")</E></PropertyValue>
+  </Shortcut>
+  <Shortcut id="branch" displayName="Branch (Mind Map)" to="connector" icon="icons/branch.png">
+    <PropertyValue name="startMarker">none</PropertyValue>
+    <PropertyValue name="endMarker">none</PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.strokeOf()</E></PropertyValue>
+    <PropertyValue name="routing">curved</PropertyValue>
+    <PropertyValue name="startSide">auto</PropertyValue>
+    <PropertyValue name="endSide">auto</PropertyValue>
+  </Shortcut>
+  <Shortcut id="uml_generalization" displayName="UML Generalization (Inheritance)" to="connector" icon="icons/uml_generalization.png">
+    <PropertyValue name="startMarker">none</PropertyValue>
+    <PropertyValue name="endMarker">triangle</PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.strokeOf()</E></PropertyValue>
+  </Shortcut>
+  <Shortcut id="uml_realization" displayName="UML Realization (Implements)" to="connector" icon="icons/uml_realization.png">
+    <PropertyValue name="startMarker">none</PropertyValue>
+    <PropertyValue name="endMarker">triangle</PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.strokeOf(undefined, "5,5")</E></PropertyValue>
+  </Shortcut>
+  <Shortcut id="uml_dependency" displayName="UML Dependency" to="connector" icon="icons/uml_dependency.png">
+    <PropertyValue name="startMarker">none</PropertyValue>
+    <PropertyValue name="endMarker">open</PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.strokeOf(undefined, "5,5")</E></PropertyValue>
+  </Shortcut>
+  <Shortcut id="uml_aggregation" displayName="UML Aggregation" to="connector" icon="icons/uml_aggregation.png">
+    <PropertyValue name="startMarker">diamond_open</PropertyValue>
+    <PropertyValue name="endMarker">none</PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.strokeOf()</E></PropertyValue>
+  </Shortcut>
+  <Shortcut id="uml_composition" displayName="UML Composition" to="connector" icon="icons/uml_composition.png">
+    <PropertyValue name="startMarker">diamond</PropertyValue>
+    <PropertyValue name="endMarker">none</PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.strokeOf()</E></PropertyValue>
+  </Shortcut>
+  <Shortcut id="erd_one_to_one" displayName="ERD One to One" to="connector" icon="icons/erd_one_to_one.png">
+    <PropertyValue name="startMarker">only_one</PropertyValue>
+    <PropertyValue name="endMarker">only_one</PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.strokeOf()</E></PropertyValue>
+  </Shortcut>
+  <Shortcut id="erd_one_to_many" displayName="ERD One to Many" to="connector" icon="icons/erd_one_to_many.png">
+    <PropertyValue name="startMarker">only_one</PropertyValue>
+    <PropertyValue name="endMarker">zero_or_many</PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.strokeOf()</E></PropertyValue>
+  </Shortcut>
+  <Shortcut id="erd_many_to_many" displayName="ERD Many to Many" to="connector" icon="icons/erd_many_to_many.png">
+    <PropertyValue name="startMarker">zero_or_many</PropertyValue>
+    <PropertyValue name="endMarker">zero_or_many</PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.strokeOf()</E></PropertyValue>
+  </Shortcut>
+  <Shortcut id="c4_relationship" displayName="C4 Relationship" to="connector" icon="icons/c4_relationship.png">
+    <PropertyValue name="startMarker">none</PropertyValue>
+    <PropertyValue name="endMarker">arrow</PropertyValue>
+    <PropertyValue name="strokeStyle"><E>collection.strokeOf(undefined, "5,5")</E></PropertyValue>
+    <PropertyValue name="strokeColor"><E>collection.token("muted")</E></PropertyValue>
+    <PropertyValue name="label"><![CDATA[Uses]]></PropertyValue>
+  </Shortcut>
+
+  <Fonts>
+    <Font name="Inter" regular="fonts/Inter/Inter-normal-normal.ttf" medium="fonts/Inter/Inter-500-normal.ttf" sbold="fonts/Inter/Inter-600-normal.ttf" bold="fonts/Inter/Inter-bold-normal.ttf"/>
+  </Fonts>
+</Shapes>

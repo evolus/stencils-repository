@@ -4,9 +4,21 @@ Stencil collections and icon bundles for [Evolus Pencil](https://pencil.evolus.v
 
 | Feed | URL | Contents |
 | :--- | :--- | :--- |
-| Official (built in) | [`repository.xml`](https://raw.githubusercontent.com/evolus/stencils-repository/master/repository.xml) | shadcn/ui, Ant Design, Material mockups, wireframes, authoring tools |
+| Official (built in) | [`repository.xml`](https://raw.githubusercontent.com/evolus/stencils-repository/master/repository.xml) | Diagram Kit, shadcn/ui, Ant Design, Material mockups, wireframes, authoring tools |
 | Evolus extended | [`repository-evolus.xml`](https://raw.githubusercontent.com/evolus/stencils-repository/master/repository-evolus.xml) | Diagrams, notes and SVG icon bundles |
 | Legacy | [`repository-outdated.xml`](https://raw.githubusercontent.com/evolus/stencils-repository/master/repository-outdated.xml) | Old platforms, kept for opening old documents |
+
+## New: Diagram Kit
+
+![Diagram Kit: an order fulfilment flowchart built with the collection](evolus.pencil.diagram2026/preview.png)
+
+`evolus.pencil.diagram2026` draws diagrams in a modern flat style:
+- a node with 12 forms, a container (lanes, pool, boundary, frame, legend) and a connector with straight, orthogonal and curved routing;
+- 55 named styles for flowcharts, C4, ERD and UML relations, swimlanes and state machines;
+- collection settings for mono or pastel colours, ink, surface and accent, stroke width, radius and font, with the embedded Inter font;
+- built-in instructions for AI agents drawing through Pencil MCP.
+
+**Requires Pencil 4.0.0 or later.** [Download ZIP](https://raw.githubusercontent.com/evolus/stencils-repository/master/evolus.pencil.diagram2026/evolus.pencil.diagram2026-1.0.0.zip) (MIT; Inter under OFL-1.1).
 
 ## New: shadcn/ui Design
 
@@ -45,6 +57,7 @@ Stencil collections and icon bundles for [Evolus Pencil](https://pencil.evolus.v
 
 | Collection | ID | Version | Pencil | License | Download |
 | :--- | :--- | :---: | :---: | :---: | :---: |
+| Diagram Kit | `evolus.pencil.diagram2026` | 1.0.0 | 4.0.0+ | MIT | [ZIP](https://raw.githubusercontent.com/evolus/stencils-repository/master/evolus.pencil.diagram2026/evolus.pencil.diagram2026-1.0.0.zip) |
 | shadcn/ui Design | `evolus.pencil.shadcn2026` | 1.0.0 | 4.0.0+ | MIT | [ZIP](https://raw.githubusercontent.com/evolus/stencils-repository/master/evolus.pencil.shadcn2026/evolus.pencil.shadcn2026.zip) |
 | Ant Design 2026 | `evolus.pencil.ant2026` | 1.0.0 | 4.0.0+ | MIT | [ZIP](https://raw.githubusercontent.com/evolus/stencils-repository/master/evolus.pencil.ant2026/evolus.pencil.ant2026.zip) |
 | Generic Wireframe | `dgthanhan.GenericWireframe` | 1.0 | 3.0.2+ | MIT | [ZIP](https://github.com/dgthanhan/stencils/releases/download/SB-1.0-WF/GenericWireframe-1.0.zip) |
