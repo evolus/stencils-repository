@@ -18,7 +18,7 @@ Stencil collections and icon bundles for [Evolus Pencil](https://pencil.evolus.v
 - collection settings for ink, surface, five series colours, stroke width and font, with the embedded DejaVu Sans font;
 - built-in instructions for AI agents drawing through Pencil MCP.
 
-**Requires Pencil 4.0.0 or later.** [Download ZIP](https://raw.githubusercontent.com/evolus/stencils-repository/master/evolus.pencil.chart2026/evolus.pencil.chart2026-1.0.0.zip) (MIT; DejaVu Sans under the DejaVu Fonts License).
+**Requires Pencil 4.0.0 or later.** [Download ZIP](https://raw.githubusercontent.com/evolus/stencils-repository/master/evolus.pencil.chart2026/evolus.pencil.chart2026-1.0.1.zip) (MIT; DejaVu Sans under the DejaVu Fonts License).
 
 ## New: Diagram Kit
 
@@ -69,7 +69,7 @@ Stencil collections and icon bundles for [Evolus Pencil](https://pencil.evolus.v
 
 | Collection | ID | Version | Pencil | License | Download |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| Chart Kit | `evolus.pencil.chart2026` | 1.0.0 | 4.0.0+ | MIT | [ZIP](https://raw.githubusercontent.com/evolus/stencils-repository/master/evolus.pencil.chart2026/evolus.pencil.chart2026-1.0.0.zip) |
+| Chart Kit | `evolus.pencil.chart2026` | 1.0.1 | 4.0.0+ | MIT | [ZIP](https://raw.githubusercontent.com/evolus/stencils-repository/master/evolus.pencil.chart2026/evolus.pencil.chart2026-1.0.1.zip) |
 | Diagram Kit | `evolus.pencil.diagram2026` | 1.0.0 | 4.0.0+ | MIT | [ZIP](https://raw.githubusercontent.com/evolus/stencils-repository/master/evolus.pencil.diagram2026/evolus.pencil.diagram2026-1.0.0.zip) |
 | shadcn/ui Design | `evolus.pencil.shadcn2026` | 1.0.0 | 4.0.0+ | MIT | [ZIP](https://raw.githubusercontent.com/evolus/stencils-repository/master/evolus.pencil.shadcn2026/evolus.pencil.shadcn2026.zip) |
 | Ant Design 2026 | `evolus.pencil.ant2026` | 1.0.0 | 4.0.0+ | MIT | [ZIP](https://raw.githubusercontent.com/evolus/stencils-repository/master/evolus.pencil.ant2026/evolus.pencil.ant2026.zip) |

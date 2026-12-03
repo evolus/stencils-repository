@@ -9,10 +9,10 @@
         <description>Data-driven charts in the gnuplot look: 7 chart shapes and 17 named styles for line, bar, area, step, scatter and bubble charts, pie, donut and gauge, radar and polar plots, box plots, violins, histograms, heatmaps, gantt and candlestick charts, drawn from a plain-text data block with embedded DejaVu Sans. Colours, stroke width and font are chosen in the collection settings. Requires Pencil 4.0.0.</description>
         <author>Evolus Pencil Team</author>
         <website>https://pencil.evolus.vn/</website>
-        <version>1.0.0</version>
+        <version>1.0.1</version>
         <updated>2026-12-03T00:00:00.000Z</updated>
         <license>MIT</license>
-        <url>https://raw.githubusercontent.com/evolus/stencils-repository/master/evolus.pencil.chart2026/evolus.pencil.chart2026-1.0.0.zip</url>
+        <url>https://raw.githubusercontent.com/evolus/stencils-repository/master/evolus.pencil.chart2026/evolus.pencil.chart2026-1.0.1.zip</url>
         <thumbnail>https://raw.githubusercontent.com/evolus/stencils-repository/master/evolus.pencil.chart2026/preview.png</thumbnail>
         <icon></icon>
     </Collection>
