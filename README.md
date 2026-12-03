@@ -4,9 +4,21 @@ Stencil collections and icon bundles for [Evolus Pencil](https://pencil.evolus.v
 
 | Feed | URL | Contents |
 | :--- | :--- | :--- |
-| Official (built in) | [`repository.xml`](https://raw.githubusercontent.com/evolus/stencils-repository/master/repository.xml) | Diagram Kit, shadcn/ui, Ant Design, Material mockups, wireframes, authoring tools |
+| Official (built in) | [`repository.xml`](https://raw.githubusercontent.com/evolus/stencils-repository/master/repository.xml) | Chart Kit, Diagram Kit, shadcn/ui, Ant Design, Material mockups, wireframes, authoring tools |
 | Evolus extended | [`repository-evolus.xml`](https://raw.githubusercontent.com/evolus/stencils-repository/master/repository-evolus.xml) | Diagrams, notes and SVG icon bundles |
 | Legacy | [`repository-outdated.xml`](https://raw.githubusercontent.com/evolus/stencils-repository/master/repository-outdated.xml) | Old platforms, kept for opening old documents |
+
+## New: Chart Kit
+
+![Chart Kit: a dashboard of line, candlestick, donut, radar and histogram charts built with the collection](evolus.pencil.chart2026/preview.png)
+
+`evolus.pencil.chart2026` draws data-driven charts in the gnuplot look:
+- 7 chart shapes: XY chart, pie chart, radial chart, distribution, heatmap, gantt and candlestick, each laying out its own axes, ticks, grid, key and labels from a plain-text data block;
+- 17 named styles for bar, stacked bar, horizontal bar, area, step, lollipop, scatter, bubble, error line and function charts, sparklines, donut, gauge, polar plot, histogram, density and violin;
+- collection settings for ink, surface, five series colours, stroke width and font, with the embedded DejaVu Sans font;
+- built-in instructions for AI agents drawing through Pencil MCP.
+
+**Requires Pencil 4.0.0 or later.** [Download ZIP](https://raw.githubusercontent.com/evolus/stencils-repository/master/evolus.pencil.chart2026/evolus.pencil.chart2026-1.0.0.zip) (MIT; DejaVu Sans under the DejaVu Fonts License).
 
 ## New: Diagram Kit
 
@@ -57,6 +69,7 @@ Stencil collections and icon bundles for [Evolus Pencil](https://pencil.evolus.v
 
 | Collection | ID | Version | Pencil | License | Download |
 | :--- | :--- | :---: | :---: | :---: | :---: |
+| Chart Kit | `evolus.pencil.chart2026` | 1.0.0 | 4.0.0+ | MIT | [ZIP](https://raw.githubusercontent.com/evolus/stencils-repository/master/evolus.pencil.chart2026/evolus.pencil.chart2026-1.0.0.zip) |
 | Diagram Kit | `evolus.pencil.diagram2026` | 1.0.0 | 4.0.0+ | MIT | [ZIP](https://raw.githubusercontent.com/evolus/stencils-repository/master/evolus.pencil.diagram2026/evolus.pencil.diagram2026-1.0.0.zip) |
 | shadcn/ui Design | `evolus.pencil.shadcn2026` | 1.0.0 | 4.0.0+ | MIT | [ZIP](https://raw.githubusercontent.com/evolus/stencils-repository/master/evolus.pencil.shadcn2026/evolus.pencil.shadcn2026.zip) |
 | Ant Design 2026 | `evolus.pencil.ant2026` | 1.0.0 | 4.0.0+ | MIT | [ZIP](https://raw.githubusercontent.com/evolus/stencils-repository/master/evolus.pencil.ant2026/evolus.pencil.ant2026.zip) |

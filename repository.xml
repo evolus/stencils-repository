@@ -4,6 +4,19 @@
     </metadata>
 <!-- new collections should be added with new syntax using the uppercase "C" in tag name and an indication of minimal Pencil version required -->
     <Collection required-version="4.0.0">
+        <id>evolus.pencil.chart2026</id>
+        <displayName>Chart Kit</displayName>
+        <description>Data-driven charts in the gnuplot look: 7 chart shapes and 17 named styles for line, bar, area, step, scatter and bubble charts, pie, donut and gauge, radar and polar plots, box plots, violins, histograms, heatmaps, gantt and candlestick charts, drawn from a plain-text data block with embedded DejaVu Sans. Colours, stroke width and font are chosen in the collection settings. Requires Pencil 4.0.0.</description>
+        <author>Evolus Pencil Team</author>
+        <website>https://pencil.evolus.vn/</website>
+        <version>1.0.0</version>
+        <updated>2026-12-03T00:00:00.000Z</updated>
+        <license>MIT</license>
+        <url>https://raw.githubusercontent.com/evolus/stencils-repository/master/evolus.pencil.chart2026/evolus.pencil.chart2026-1.0.0.zip</url>
+        <thumbnail>https://raw.githubusercontent.com/evolus/stencils-repository/master/evolus.pencil.chart2026/preview.png</thumbnail>
+        <icon></icon>
+    </Collection>
+    <Collection required-version="4.0.0">
         <id>evolus.pencil.diagram2026</id>
         <displayName>Diagram Kit</displayName>
         <description>Flat diagram stencils: a node with 12 forms, a container and a routed connector, with 55 named styles for flowcharts, C4, ERD and UML relations, swimlanes and state machines, and embedded Inter. Mono or pastel colours are chosen in the collection settings. Requires Pencil 4.0.0.</description>
