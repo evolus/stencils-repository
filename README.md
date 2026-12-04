@@ -29,7 +29,7 @@ Stencil collections and icon bundles for [Evolus Pencil](https://pencil.evolus.v
 - collection settings for mono or pastel colours, ink, surface and accent, stroke width, radius and font, with the embedded Inter font;
 - built-in instructions for AI agents drawing through Pencil MCP.
 
-**Requires Pencil 4.0.0 or later.** [Download ZIP](https://raw.githubusercontent.com/evolus/stencils-repository/master/evolus.pencil.diagram2026/evolus.pencil.diagram2026-1.0.0.zip) (MIT; Inter under OFL-1.1).
+**Requires Pencil 4.0.0 or later.** [Download ZIP](https://raw.githubusercontent.com/evolus/stencils-repository/master/evolus.pencil.diagram2026/evolus.pencil.diagram2026-1.0.1.zip) (MIT; Inter under OFL-1.1).
 
 ## New: shadcn/ui Design
 
@@ -69,7 +69,7 @@ Stencil collections and icon bundles for [Evolus Pencil](https://pencil.evolus.v
 | Collection | ID | Version | Pencil | License | Download |
 | :--- | :--- | :---: | :---: | :---: | :---: |
 | Chart Kit | `evolus.pencil.chart2026` | 1.0.1 | 4.0.0+ | MIT | [ZIP](https://raw.githubusercontent.com/evolus/stencils-repository/master/evolus.pencil.chart2026/evolus.pencil.chart2026-1.0.1.zip) |
-| Diagram Kit | `evolus.pencil.diagram2026` | 1.0.0 | 4.0.0+ | MIT | [ZIP](https://raw.githubusercontent.com/evolus/stencils-repository/master/evolus.pencil.diagram2026/evolus.pencil.diagram2026-1.0.0.zip) |
+| Diagram Kit | `evolus.pencil.diagram2026` | 1.0.1 | 4.0.0+ | MIT | [ZIP](https://raw.githubusercontent.com/evolus/stencils-repository/master/evolus.pencil.diagram2026/evolus.pencil.diagram2026-1.0.1.zip) |
 | shadcn/ui Design | `evolus.pencil.shadcn2026` | 1.0.0 | 4.0.0+ | MIT | [ZIP](https://raw.githubusercontent.com/evolus/stencils-repository/master/evolus.pencil.shadcn2026/evolus.pencil.shadcn2026.zip) |
 | Ant Design 2026 | `evolus.pencil.ant2026` | 1.0.0 | 4.0.0+ | MIT | [ZIP](https://raw.githubusercontent.com/evolus/stencils-repository/master/evolus.pencil.ant2026/evolus.pencil.ant2026.zip) |
 | Generic Wireframe | `dgthanhan.GenericWireframe` | 1.0 | 3.0.2+ | MIT | [ZIP](https://github.com/dgthanhan/stencils/releases/download/SB-1.0-WF/GenericWireframe-1.0.zip) |
