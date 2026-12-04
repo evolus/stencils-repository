@@ -5,7 +5,6 @@ Stencil collections and icon bundles for [Evolus Pencil](https://pencil.evolus.v
 | Feed | URL | Contents |
 | :--- | :--- | :--- |
 | Official (built in) | [`repository.xml`](https://raw.githubusercontent.com/evolus/stencils-repository/master/repository.xml) | Chart Kit, Diagram Kit, shadcn/ui, Ant Design, Material mockups, wireframes, authoring tools |
-| Evolus extended | [`repository-evolus.xml`](https://raw.githubusercontent.com/evolus/stencils-repository/master/repository-evolus.xml) | Diagrams, notes and SVG icon bundles |
 | Legacy | [`repository-outdated.xml`](https://raw.githubusercontent.com/evolus/stencils-repository/master/repository-outdated.xml) | Old platforms, kept for opening old documents |
 
 ## New: Chart Kit
@@ -62,7 +61,7 @@ Stencil collections and icon bundles for [Evolus Pencil](https://pencil.evolus.v
 - **From a ZIP:** download it from the tables below, then *Tools › Manage Collections… › Install From File…*.
 - **Add another feed:** *Settings › Advanced*, filter `repo`, edit `collection.repo.extra_repo_urls` to `Name=URL` (separate several with `|`), for example:
   ```text
-  Evolus=https://raw.githubusercontent.com/evolus/stencils-repository/master/repository-evolus.xml
+  MyFeed=https://example.com/path/to/repository.xml
   ```
 
 ## Official feed (`repository.xml`)
@@ -80,29 +79,6 @@ Stencil collections and icon bundles for [Evolus Pencil](https://pencil.evolus.v
 | Stencil Builder Shapes | `Evolus.UI.StencilBuilder` | 1.1 | 3.0.2+ | MIT | [ZIP](https://github.com/dgthanhan/stencils/releases/download/SB-1.1/StencilBuilder-1.1.zip) |
 | Gnome 3 Widgets | `Evolus.UI.Gnome3` | 1.0 | any | MIT | [ZIP](https://github.com/dgthanhan/stencils/releases/download/v1.0.0/Gnome3UI-1.0.zip) |
 | Evolus QC Tools | `evolus.QCTools` | 1.0 | 3.0.4+ | MIT | [ZIP](https://github.com/dgthanhan/stencils/releases/download/QCTools-1.0/QCTools-1.0.zip) |
-
-## Evolus extended feed (`repository-evolus.xml`)
-
-All packages are hosted in this repository. Version 1.0, MIT.
-
-| Collection | ID | Download |
-| :--- | :--- | :---: |
-| Simple Database Schema | `dgthanhan.ERDSimple` | [ZIP](https://raw.githubusercontent.com/evolus/stencils-repository/master/dgthanhan.ERDSimple/dgthanhan_ERDSimple-1.0.zip) |
-| MDM - Data Widgets | `evolus.mdm.data` | [ZIP](https://raw.githubusercontent.com/evolus/stencils-repository/master/evolus.mdm.data/evolus_mdm_data-1.0.zip) |
-| Ultimate Note Collection | `dgthanhan.UltimateNote` | [ZIP](https://raw.githubusercontent.com/evolus/stencils-repository/master/dgthanhan.UltimateNote/dgthanhan_UltimateNote-1.0.zip) |
-| Uncategorized Shapes | `evolus.Uncategorized` | [ZIP](https://raw.githubusercontent.com/evolus/stencils-repository/master/Uncategorized/evolus_Uncategorized-1.0.zip) |
-| Meme 01 | `dgthanhan.Meme01` | [ZIP](https://raw.githubusercontent.com/evolus/stencils-repository/master/dgthanhan.Meme01/dgthanhan_Meme01-1.0.zip) |
-| Rage Comic Faces | `dgthanhan.Meme02` | [ZIP](https://raw.githubusercontent.com/evolus/stencils-repository/master/dgthanhan.Meme02/dgthanhan_Meme02-1.0.zip) |
-
-**SVG icon bundles** for Pencil's resource browser:
-[Bootstrap](https://raw.githubusercontent.com/evolus/stencils-repository/master/ResourceBundles/bootstrapOfficalIcons/bootstrapOfficalIcons-1.0.zip) ·
-[Font Awesome](https://raw.githubusercontent.com/evolus/stencils-repository/master/ResourceBundles/fontawesomeIcons/fontawesomeIcons-1.0.zip) ·
-[Glow UI](https://raw.githubusercontent.com/evolus/stencils-repository/master/ResourceBundles/glowIcons/glowIcons-1.0.zip) ·
-[Heroicons Outline](https://raw.githubusercontent.com/evolus/stencils-repository/master/ResourceBundles/heroiconsOutlineIcons/heroiconsOutlineIcons-1.0.zip) ·
-[Heroicons Solid](https://raw.githubusercontent.com/evolus/stencils-repository/master/ResourceBundles/heroiconsSolidIcons/heroiconsSolidIcons-1.0.zip) ·
-[Lucide](https://raw.githubusercontent.com/evolus/stencils-repository/master/ResourceBundles/lucideIcons/lucideIcons-1.0.zip) ·
-[Tabler Filled](https://raw.githubusercontent.com/evolus/stencils-repository/master/ResourceBundles/tablerFilledIcons/tablerFilledIcons-1.0.zip) ·
-[Tabler Outline](https://raw.githubusercontent.com/evolus/stencils-repository/master/ResourceBundles/tablerOutlineIcons/tablerOutlineIcons-1.0.zip)
 
 ## Legacy feed (`repository-outdated.xml`)
 
